@@ -29,4 +29,4 @@ Prefer focused improvements over new infrastructure. A change should not introdu
 
 ## Licensing
 
-Original utility source-code contributions are provided under MPL-2.0. Original workflow definitions, templates, knowledge files and documentation contributions are provided under CC BY 4.0. Identify third-party code and retain its upstream license. Never submit private product data, customer information, credentials or personal workspaces.
+Original utility source-code, workflow-definition, template, knowledge-file and workspace-template contributions are provided under MPL-2.0. Documentation text and explanatory diagram contributions are provided under CC BY 4.0. Identify third-party code and retain its upstream license. Never submit private product data, customer information, credentials or personal workspaces.
