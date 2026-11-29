@@ -13,9 +13,9 @@ CommerceCopyFlow 将商品知识、创作方向、文案方法论、质量审核
 
 示例任务、创意方向、文案迭代、规则检查、审批及 Markdown 导出；不调用实时模型。
 
-[查看 Demo 源码](demo/index.html) · [Pages 部署状态](https://github.com/rizetngan/commerce-copyflow/actions/workflows/demo-pages.yml)
+[**在线体验**](https://rizetngan.github.io/commerce-copyflow/) · [查看 Demo 源码](demo/index.html) · [Pages 部署状态](https://github.com/rizetngan/commerce-copyflow/actions/workflows/demo-pages.yml)
 
-本地体验：下载仓库后直接用现代浏览器打开 `demo/index.html`。在线部署需在仓库 Settings → Pages 中选择 GitHub Actions，部署成功后访问对应 Pages 地址。
+本地体验：下载仓库后直接用现代浏览器打开 `demo/index.html`。在线版本由 GitHub Actions 自动部署至 GitHub Pages。
 
 
 ## 为什么需要 CommerceCopyFlow？
