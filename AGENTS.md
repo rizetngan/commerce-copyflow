@@ -149,3 +149,7 @@ Natural-language equivalents are supported; commands are shorthand, not a requir
 - /switch-identity or /切换成员
 
 Always follow the user's explicit request when it is more specific than these defaults.
+
+## Release checks
+
+At the start of a new work session, run `python tools/release_update.py --check` once if Python is available. If Python is absent, read the official public latest release page instead. An unavailable check never blocks normal work. Show the installed and latest versions when an update exists; ask the user before applying. Only after explicit approval, and when no workflow is running, run `python tools/release_update.py --apply vX.Y.Z` using the exact approved tag. Never run reset, force checkout, stash, or overwrite project/user files to make an update succeed. If blocked, continue on the current version or review the release in a separate checkout. Restart the agent session after updating.

@@ -152,3 +152,7 @@ The workspace rules guide agent behavior; they are **not operating-system access
 ## Licensing
 
 First-party utility source code, workflow definitions, knowledge files, templates, examples and workspace templates are licensed under [MPL-2.0](LICENSE), so distributed modifications to those core files remain under MPL. Original documentation text and explanatory diagrams in `docs/` and the README are licensed under [CC BY 4.0](CONTENT-LICENSE). The cover artwork, brand identifiers and third-party materials are excluded. Optional dependency licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The previous MIT grant is not retroactively revoked for copies obtained before this change.
+
+## Workflow updates
+
+The agent checks for new stable releases once at session start. Manual check: `python tools/release_update.py --check`. After explicit approval, use `python tools/release_update.py --apply vX.Y.Z` with the exact displayed tag. Official Git clones use fast-forward only; edited tracked files, forks, template copies, protected paths and divergent histories are not overwritten. If blocked, review the release separately. No project data, credentials or output is sent to GitHub. Python is optional for CommerceCopyFlow; when absent, check the release page directly.

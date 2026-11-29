@@ -1,3 +1,8 @@
+## 1.1.0
+
+- Add user-approved stable workflow release checks and protected fast-forward updates.
+- Preserve local workspaces, credentials, outputs and custom knowledge.
+
 # Changelog
 
 All notable changes to CommerceCopyFlow are documented here.
