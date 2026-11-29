@@ -149,4 +149,4 @@ powershell -ExecutionPolicy Bypass -File tools/health_check.ps1
 
 ## 授权说明
 
-`tools/` 中的原创工具代码及其他第一方可执行源代码采用 [MPL-2.0](LICENSE)。原创工作流定义、知识文件、模板、示例、文档文字和说明性流程图采用 [CC BY 4.0](CONTENT-LICENSE)。项目封面美术、品牌标识和第三方材料不在该内容授权范围内。可选依赖的许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。本次调整不追溯撤销此前依据 MIT 获得的授权。
+第一方工具源代码、工作流定义、知识文件、模板、示例和工作区模板采用 [MPL-2.0](LICENSE)，对这些核心文件的修改在对外分发时继续遵循 MPL。`docs/` 与 README 中的原创说明文字和流程图采用 [CC BY 4.0](CONTENT-LICENSE)。项目封面美术、品牌标识和第三方材料不在该内容授权范围内。可选依赖的许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。本次调整不追溯撤销此前依据 MIT 获得的授权。
