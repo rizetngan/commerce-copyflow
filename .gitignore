@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Local agent and editor state
+.workbuddy/
+.claude/settings.local.json
+.cursor/rules/*.local.mdc
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local contributor identity and task state
+workspace/_local/
+workspace/*/current-task.md
+!workspace/_template/current-task.md
+workspace/*/drafts/*
+!workspace/*/drafts/README.md
+workspace/*/deliverables/*
+!workspace/*/deliverables/README.md
+workspace/*/archive/*
+!workspace/*/archive/README.md
+workspace/*/methods/private/*
+!workspace/*/methods/private/README.md
+
+# Generated deliverables and audit artifacts
+outputs/
+*.docx
+release-audit*.json
