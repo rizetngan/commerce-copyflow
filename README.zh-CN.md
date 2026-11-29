@@ -53,6 +53,11 @@ CommerceCopyFlow 把这些环节组织成可持续运行的生产体系：
 
 克隆仓库，或在 GitHub 使用 **Use this template** 创建自己的工作副本。
 
+```bash
+git clone https://github.com/rizetngan/commerce-copyflow.git
+cd commerce-copyflow
+```
+
 ### 2. 使用支持本地文件操作的 AI Agent 打开项目
 
 项目的统一规则入口是 **AGENTS.md**。如果使用的 Agent 不会自动读取该文件，将其添加到该客户端的项目规则中。
@@ -68,6 +73,24 @@ CommerceCopyFlow 把这些环节组织成可持续运行的生产体系：
 ### 5. 开始创作
 
 让 Agent 按 CommerceCopyFlow 工作流开始任务。它会收集缺失的必要信息，读取商品文档和方法论，推荐创作方向，生成草稿并记录当前任务。
+
+## 使用 Agent 初始化
+
+克隆仓库后，用具备本地文件读写能力的 AI Agent 打开项目目录，并交给它以下任务：
+
+```text
+请在当前项目目录初始化并运行 CommerceCopyFlow。
+
+1. 先阅读 AGENTS.md、docs/getting-started.md、docs/workflow.md 和 docs/commands.md，再执行任何文件修改。
+2. 检查当前工作区和 Git 状态，保留已有内容，不覆盖商品资料、草稿或成员工作区。
+3. 如果是全新工作区，将 workspace/_template/ 复制为 workspace/<成员名>/，并说明草稿、成品、方法论和归档分别存放在哪里。
+4. 根据我提供的资料建立商品标准文档。未经核实的信息留空或标记待核实，不得编造商品事实、规格、宣传主张或认证。
+5. 在提交代码前，检查商品机密、客户信息、密钥和个人工作区是否已被 Git 忽略。
+6. 只收集当前任务缺少的必要信息，然后按 /start 开始。保存带版本号的 Markdown 草稿；未经我确认，不要将草稿标记为最终成品。
+7. 除非我需要导出 Word 或运行工作区体检，否则不要安装可选工具。
+```
+
+核心工作流只需要具备本地文件操作能力的 AI Agent。Python 工具为可选项，详见[快速开始](docs/getting-started.md)。
 
 ## 目录结构
 
