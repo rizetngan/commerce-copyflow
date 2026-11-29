@@ -26,3 +26,7 @@ A personal preference is not automatically a shared standard.
 ## Scope
 
 Prefer focused improvements over new infrastructure. A change should not introduce a hosted backend, database, account system, or model API dependency unless maintainers explicitly agree that the core project needs it.
+
+## Licensing
+
+Original utility source-code contributions are provided under MPL-2.0. Original workflow definitions, templates, knowledge files and documentation contributions are provided under CC BY 4.0. Identify third-party code and retain its upstream license. Never submit private product data, customer information, credentials or personal workspaces.
