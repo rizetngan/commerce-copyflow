@@ -4,7 +4,7 @@
 
 CommerceCopyFlow 将商品知识、创作方向、文案方法论、质量审核、成品确认和团队经验沉淀组织成一套可复用的文件化工作流。它不是一组孤立提示词，也不依赖独立 SaaS、数据库或模型 API 服务。
 
-[English](README.md) · [快速开始](docs/getting-started.md) · [系统架构](docs/architecture.md) · [工作流说明](docs/workflow.md)
+[English](README.md) · [![代码：MPL-2.0](https://img.shields.io/badge/Code-MPL--2.0-blue.svg)](LICENSE) [![资料：CC BY 4.0](https://img.shields.io/badge/Docs-CC%20BY%204.0-blue.svg)](CONTENT-LICENSE) · [快速开始](docs/getting-started.md) · [系统架构](docs/architecture.md) · [工作流说明](docs/workflow.md)
 
 ![CommerceCopyFlow 项目封面](assets/cover.svg)
 
@@ -147,6 +147,6 @@ powershell -ExecutionPolicy Bypass -File tools/health_check.ps1
 
 项目中的工作区规则属于 Agent 行为约束，**不等同于操作系统文件权限**。如果团队需要从技术上隔离成员资料，应使用文件系统 ACL 或独立仓库。
 
-## 开源协议
+## 授权说明
 
-MIT，详见 [LICENSE](LICENSE)。协议适用于本仓库中原创项目资料；第三方资源和依赖仍遵循其各自许可证。
+`tools/` 中的原创工具代码及其他第一方可执行源代码采用 [MPL-2.0](LICENSE)。原创工作流定义、知识文件、模板、示例、文档文字和说明性流程图采用 [CC BY 4.0](CONTENT-LICENSE)。项目封面美术、品牌标识和第三方材料不在该内容授权范围内。可选依赖的许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。本次调整不追溯撤销此前依据 MIT 获得的授权。
