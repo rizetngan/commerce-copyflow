@@ -53,6 +53,11 @@ CommerceCopyFlow provides a shared operating model:
 
 Clone the repository or use **Use this template** on GitHub.
 
+```bash
+git clone https://github.com/rizetngan/commerce-copyflow.git
+cd commerce-copyflow
+```
+
 ### 2. Open the folder in your AI agent
 
 Use an agent that can read and edit local project files. The canonical project instructions are in **AGENTS.md**.
@@ -70,6 +75,24 @@ Copy **workspace/_template/** to **workspace/your-name/**, then update the contr
 ### 5. Start a task
 
 Tell your agent to start a CommerceCopyFlow task, or use the commands documented in [commands.md](docs/commands.md). The agent should collect only missing essentials, load the relevant product profile and methodology, recommend creative directions, and save a versioned draft.
+
+## Agent-assisted setup
+
+After cloning the repository, open its folder in an AI agent that can read and edit local files. Give it this task:
+
+```text
+Set up CommerceCopyFlow in this project folder.
+
+1. Read AGENTS.md, docs/getting-started.md, docs/workflow.md and docs/commands.md before changing files.
+2. Check the existing workspace and Git status. Preserve existing work; do not overwrite product profiles, drafts or contributor data.
+3. If this is a new workspace, copy workspace/_template/ to workspace/<contributor-name>/ and explain which folders hold drafts, deliverables, methods and archives.
+4. Help me create a product profile from information and source documents I provide. Keep unverified fields blank or mark them pending; never invent product facts, specifications, claims or certifications.
+5. Check that private product data, customer information, credentials and personal workspace files are excluded from Git before any commit.
+6. Ask only for the missing task essentials, then start with /start. Save a versioned Markdown draft and wait for my approval before marking a deliverable final.
+7. Do not install optional utilities unless I ask to export Word or run a local health check.
+```
+
+The core workflow needs only an AI agent with local file access. Python utilities are optional; see [Getting started](docs/getting-started.md).
 
 ## Repository map
 
