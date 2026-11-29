@@ -8,6 +8,16 @@ CommerceCopyFlow turns scattered prompts and one-off AI conversations into a reu
 
 ![CommerceCopyFlow cover](assets/cover.svg)
 
+
+## Interactive demo
+
+Interactive sample brief, creative direction, versioned draft, rule check, approval and Markdown export; no live model call.
+
+[Demo source](demo/index.html) · [Pages deployment status](https://github.com/rizetngan/commerce-copyflow/actions/workflows/demo-pages.yml)
+
+To try locally, download the repository and open `demo/index.html` in a modern browser. For online publishing, select GitHub Actions under Settings → Pages; the deployment job provides the live URL after success.
+
+
 ## Why CommerceCopyFlow?
 
 Most AI copywriting workflows start from an empty chat. Product facts are pasted repeatedly, writing standards drift between contributors, and useful editing experience disappears when a conversation ends.
