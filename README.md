@@ -4,7 +4,7 @@
 
 CommerceCopyFlow turns scattered prompts and one-off AI conversations into a reusable content production system. It connects product knowledge, creative direction, writing standards, quality checks, approval, and team learning in a file-based workspace that can be used with an AI agent capable of reading and editing project files.
 
-[简体中文](README.zh-CN.md) · [Getting started](docs/getting-started.md) · [Architecture](docs/architecture.md) · [Workflow](docs/workflow.md)
+[简体中文](README.zh-CN.md) · [![License: MPL-2.0](https://img.shields.io/badge/Code-MPL--2.0-blue.svg)](LICENSE) [![Content: CC BY 4.0](https://img.shields.io/badge/Docs-CC%20BY%204.0-blue.svg)](CONTENT-LICENSE) · [Getting started](docs/getting-started.md) · [Architecture](docs/architecture.md) · [Workflow](docs/workflow.md)
 
 ![CommerceCopyFlow cover](assets/cover.svg)
 
@@ -149,6 +149,6 @@ This repository contains templates and synthetic examples only. Before publishin
 
 The workspace rules guide agent behavior; they are **not operating-system access controls**. Use filesystem permissions or separate repositories when contributors must be technically prevented from reading or changing one another's files.
 
-## License
+## Licensing
 
-MIT. See [LICENSE](LICENSE). The license applies to the original project materials in this repository; third-party assets or dependencies remain subject to their own licenses.
+Original utility source code in `tools/` and other first-party executable source files is licensed under [MPL-2.0](LICENSE). Original workflow definitions, knowledge files, templates, examples, documentation text and explanatory diagrams are licensed under [CC BY 4.0](CONTENT-LICENSE). The cover artwork, brand identifiers and third-party materials are excluded. Optional dependency licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The previous MIT grant is not retroactively revoked for copies obtained before this change.
