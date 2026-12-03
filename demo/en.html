@@ -5,131 +5,158 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="data:,">
-  <title>CommerceCopyFlow · Editorial Copy Desk</title>
-  <style>
-    :root {
-      --paper: #f3ede2;
-      --paper-soft: #faf6ee;
-      --ink: #221d18;
-      --ink-2: #5b5146;
-      --ink-3: #8c7f6f;
-      --walnut: #3b261a;
-      --walnut-deep: #24160e;
-      --brass: #b89154;
-      --brass-dark: #846433;
-      --terracotta: #a44d34;
-      --terracotta-soft: rgba(164, 77, 52, 0.12);
-      --olive: #566445;
-      --olive-soft: rgba(86, 100, 69, 0.13);
-      --line: rgba(59, 38, 26, 0.14);
-      --line-strong: rgba(59, 38, 26, 0.28);
-      --serif: Georgia, "Times New Roman", serif;
-      --sans: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
-    button, input, textarea, select { font-family: inherit; color: inherit; }
-    .tnum { font-variant-numeric: tabular-nums; }
-    :focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
-    .desk-app { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100vh; width: 100vw; overflow: hidden; background-image: radial-gradient(rgba(59, 38, 26, 0.03) 1px, transparent 0); background-size: 18px 18px; }
-    .masthead { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 11px 20px; background: var(--paper-soft); border-bottom: 1px solid var(--line-strong); }
-    .mast-left { display: flex; align-items: baseline; gap: 14px; }
-    .mast-kicker { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--brass-dark); }
-    .mast-title { margin: 0; font-family: var(--serif); font-size: 24px; font-weight: 400; color: var(--walnut-deep); }
-    .mast-right { display: flex; align-items: center; gap: 10px; }
-    .lang-seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 2px; overflow: hidden; }
-    .lang-seg a { padding: 4px 9px; font-family: var(--mono); font-size: 11px; text-decoration: none; color: var(--ink-2); }
-    .lang-seg a[aria-current="true"] { background: var(--walnut); color: var(--paper-soft); }
-    .repo-link { font-family: var(--mono); font-size: 11px; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
-    .columns { display: grid; grid-template-columns: 280px minmax(0, 1fr) 316px; min-height: 0; overflow: hidden; }
-    .col { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
-    .col + .col { border-left: 1px solid var(--line); }
-    .col-head { display: flex; align-items: baseline; justify-content: space-between; padding: 11px 16px 9px; border-bottom: 1px solid var(--line); background: rgba(250, 246, 238, 0.55); }
-    .col-title { font-size: 12px; font-weight: 600; color: var(--walnut-deep); }
-    .col-code { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; color: var(--ink-3); }
-    .col-body { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
-    .sku-switch { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line-strong); border-radius: 2px; overflow: hidden; }
-    .sku-btn { height: 30px; border: 0; background: transparent; font-size: 11px; color: var(--ink-2); cursor: pointer; }
-    .sku-btn + .sku-btn { border-left: 1px solid var(--line-strong); }
-    .sku-btn.is-active { background: var(--walnut); color: var(--paper-soft); }
-    .sku-meta { padding: 10px 12px; border: 1px solid var(--line); background: var(--paper-soft); }
-    .sku-name { font-family: var(--serif); font-size: 17px; color: var(--walnut-deep); margin: 0 0 3px; }
-    .sku-pos { font-size: 12px; color: var(--ink-2); margin: 0; line-height: 1.45; }
-    .field-lbl { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: var(--ink-3); margin-bottom: 5px; }
-    .ctrl-input { width: 100%; height: 32px; padding: 0 9px; border: 1px solid var(--line-strong); border-radius: 2px; background: var(--paper-soft); font-size: 12px; }
-    .angle-list, .fact-list, .ver-list { display: flex; flex-direction: column; gap: 6px; }
-    .angle-btn { display: flex; justify-content: space-between; padding: 7px 10px; border: 1px solid var(--line); border-radius: 2px; background: transparent; font-size: 12px; text-align: left; cursor: pointer; }
-    .angle-btn.is-active { background: var(--walnut); border-color: var(--walnut); color: var(--paper-soft); }
-    .fact-item { padding: 8px 10px; border: 1px solid var(--line); border-left: 2px solid var(--brass); background: var(--paper-soft); text-align: left; cursor: pointer; }
-    .fact-item.is-cited { border-left-color: var(--olive); }
-    .fact-item.is-focus { border-color: var(--walnut); border-left-color: var(--terracotta); background: #fffdf8; }
-    .fact-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; color: var(--brass-dark); margin-bottom: 2px; }
-    .fact-val { font-size: 12px; font-weight: 500; }
-    .fact-src { font-size: 10px; color: var(--ink-3); margin-top: 2px; }
-    .editor-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 18px; border-bottom: 1px solid var(--line); }
-    .view-tabs { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 2px; overflow: hidden; }
-    .view-tab { height: 28px; padding: 0 12px; border: 0; background: transparent; font-size: 12px; color: var(--ink-2); cursor: pointer; }
-    .view-tab + .view-tab { border-left: 1px solid var(--line-strong); }
-    .view-tab.is-active { background: var(--walnut); color: var(--paper-soft); }
-    .tool-actions, .foot-actions { display: flex; align-items: center; gap: 7px; }
-    .btn { height: 28px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 2px; background: var(--paper-soft); font-size: 12px; cursor: pointer; }
-    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
-    .btn.is-solid { background: var(--walnut); border-color: var(--walnut); color: var(--paper-soft); }
-    .btn.is-brass { background: var(--brass); border-color: var(--brass-dark); color: var(--walnut-deep); font-weight: 600; }
-    .sheet-stage { flex: 1; overflow-y: auto; padding: 20px 26px; display: flex; flex-direction: column; align-items: center; }
-    .manuscript { width: min(680px, 100%); flex: 1; display: flex; flex-direction: column; background: #fcf9f2; border: 1px solid var(--line-strong); padding: 26px 30px; min-height: 360px; }
-    .ms-kicker { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; color: var(--ink-3); padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
-    .ms-textarea { flex: 1; width: 100%; min-height: 260px; border: 0; outline: 0; resize: none; background: transparent; font-family: var(--serif); font-size: 17px; line-height: 1.85; }
-    .proof-view, .diff-view { font-family: var(--serif); font-size: 17px; line-height: 1.9; white-space: pre-wrap; }
-    .fact-mark { background: var(--olive-soft); border-bottom: 1.5px solid var(--olive); padding: 1px 2px; cursor: pointer; }
-    .fact-badge { display: inline-block; margin-left: 3px; padding: 0 4px; font-family: var(--mono); font-size: 10px; vertical-align: super; background: var(--walnut); color: var(--paper-soft); }
-    .risk-mark { background: var(--terracotta-soft); border-bottom: 2px solid var(--terracotta); color: var(--terracotta); padding: 1px 2px; }
-    .diff-ins { background: var(--olive-soft); color: #2f3b22; text-decoration: none; }
-    .diff-del { background: var(--terracotta-soft); color: var(--terracotta); text-decoration: line-through; }
-    .diff-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 12px; }
-    .diff-bar select { height: 26px; padding: 0 8px; border: 1px solid var(--line-strong); background: var(--paper-soft); font-family: var(--mono); font-size: 11px; }
-    .audit-box { padding: 12px; border: 1px solid var(--line-strong); background: var(--paper-soft); }
-    .audit-box.is-warn { border-color: var(--terracotta); background: #fdf5f1; }
-    .audit-box.is-ok { border-color: var(--olive); }
-    .audit-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; margin-bottom: 6px; color: var(--ink-3); }
-    .audit-box.is-warn .audit-head { color: var(--terracotta); }
-    .audit-box.is-ok .audit-head { color: var(--olive); }
-    .audit-msg { font-size: 12px; line-height: 1.55; margin: 0; }
-    .coverage-bar { height: 3px; background: var(--line); margin-top: 8px; }
-    .coverage-fill { height: 100%; background: var(--olive); }
-    .detail-card { padding: 11px 12px; border: 1px solid var(--line); background: var(--paper-soft); font-size: 12px; line-height: 1.5; }
-    .detail-card h4 { margin: 0 0 4px; font-size: 12px; color: var(--walnut-deep); }
-    .detail-card p { margin: 0; color: var(--ink-2); }
-    .ver-row { display: flex; justify-content: space-between; padding: 6px 9px; border: 1px solid var(--line); background: var(--paper-soft); font-family: var(--mono); font-size: 11px; cursor: pointer; }
-    .ver-row.is-current { border-color: var(--walnut); background: #fffdf8; }
-    .footer-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 20px; background: var(--walnut-deep); color: var(--paper-soft); }
-    .approve-lbl { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; cursor: pointer; }
-    .btn-dark-ghost { height: 28px; padding: 0 10px; border: 1px solid rgba(212, 176, 115, 0.35); border-radius: 2px; background: transparent; color: var(--paper); font-size: 12px; cursor: pointer; }
-    @media (max-width: 980px) { .desk-app { height: auto; overflow: auto; } .columns { grid-template-columns: 1fr; } .col + .col { border-left: 0; border-top: 1px solid var(--line); } }
-  </style>
+  <link rel="stylesheet" href="./copy-desk.css">
+  <title>CommerceCopyFlow · Copy Desk</title>
 </head>
 <body>
   <div class="desk-app">
     <header class="masthead">
-      <div class="mast-left">
-        <span class="mast-kicker">COMMERCE / COPY DESK</span>
-        <h1 class="mast-title">CommerceCopyFlow</h1>
-      </div>
-      <div class="mast-right">
-        <div class="lang-seg"><a href="./" id="zh">中文</a><a href="en.html" aria-current="true" id="en">EN</a></div>
-        <a href="https://github.com/rizetngan/commerce-copyflow" target="_blank" rel="noopener" class="repo-link">GitHub ↗</a>
-      </div>
+      <a class="brand" href="./" aria-label="CommerceCopyFlow">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="7" fill="currentColor"/><path d="M10 13h16M10 18h11M10 23h8m4 1 3 3 5-6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><strong>CommerceCopyFlow</strong><small>COPY DESK / 01</small></span>
+      </a>
+      <p class="mast-caption">From product facts to approved copy</p>
+      <nav class="mast-right" aria-label="Language &amp; GitHub">
+        <div class="lang-seg"><a href="./" hreflang="zh-CN" >中文</a><a href="en.html" hreflang="en" aria-current="true">EN</a></div>
+        <a href="https://github.com/rizetngan/commerce-copyflow" target="_blank" rel="noopener" class="repo-link">GitHub <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></a>
+      </nav>
     </header>
+
     <main class="columns">
-      <aside class="col"><div class="col-head"><span class="col-title">Product Profile</span><span class="col-code">01 / SOURCE</span></div><div class="col-body"><div class="sku-switch" id="skuSwitch"><button type="button" class="sku-btn is-active" data-sku="tumbler">Travel Tumbler</button><button type="button" class="sku-btn" data-sku="organizer">Desk Organizer</button></div><div class="sku-meta" id="skuMeta"></div><div><label class="field-lbl" for="audInput">Audience</label><input id="audInput" class="ctrl-input" value="Daily Commuters"></div><div><span class="field-lbl">Angles</span><div class="angle-list" id="angleList"></div></div><div><span class="field-lbl">Verified Facts</span><div class="fact-list" id="factList"></div></div></div></aside>
-      <section class="col"><div class="editor-toolbar"><div class="view-tabs" id="viewTabs"><button type="button" class="view-tab is-active" data-view="write">Write</button><button type="button" class="view-tab" data-view="proof">Evidence Proof</button><button type="button" class="view-tab" data-view="diff">Version Diff</button></div><div class="tool-actions"><button type="button" id="btnInjectBad" class="btn">Test Policy Gate</button><button type="button" id="btnSaveVer" class="btn is-solid">Save Snapshot</button></div></div><div class="sheet-stage"><article class="manuscript"><div class="ms-kicker tnum"><span id="msHeaderLeft">DRAFT 01</span><span id="msCharCount">0 chars</span></div><div id="editorSurface" style="flex:1;display:flex;flex-direction:column;"></div></article></div></section>
-      <aside class="col"><div class="col-head"><span class="col-title">Audit &amp; Gate</span><span class="col-code">03 / EVIDENCE</span></div><div class="col-body"><div id="ruleBox" class="audit-box is-ok"></div><div id="coverageBox" class="audit-box"></div><div id="factInspector" class="detail-card"></div><div><span class="field-lbl">Saved Snapshots</span><div class="ver-list" id="verList"></div></div></div></aside>
+      <form class="context-bar" id="draftContext">
+        <label><span>Product</span><select id="skuPicker"><option value="tumbler">Travel Tumbler</option><option value="organizer">Desk Organizer</option></select></label>
+        <label class="audience-field"><span>Audience / context</span><input id="audInput" autocomplete="off"></label>
+        <label><span>Writing angle</span><select id="anglePicker" aria-describedby="angleHint"></select><span class="sr-only" id="angleHint"></span></label>
+        <button type="submit" class="button button--primary">Generate draft <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+      </form>
+
+      <div class="utility" aria-label="Manuscript">
+        <div class="view-tabs" id="viewTabs" aria-label="Manuscript">
+          <button type="button" data-view="write" aria-pressed="true">Write</button>
+          <button type="button" data-view="proof" aria-pressed="false">Proof</button>
+          <button type="button" data-view="diff" aria-pressed="false">Diff</button>
+        </div>
+        <div class="tools">
+          <button type="button" id="openBrief" class="button narrow-only" aria-haspopup="dialog">Product brief</button>
+          <button type="button" id="openReview" class="button narrow-only" aria-haspopup="dialog">Review<span id="reviewCount" class="review-count" hidden></span></button>
+          <button type="button" id="btnSaveVer" class="button">Save snapshot</button>
+        </div>
+      </div>
+
+      <section class="editor" aria-labelledby="docTitle">
+        <div class="manuscript">
+          <div class="document-head">
+            <div class="document-meta"><span id="msHeaderLeft"></span><span id="msCharCount"></span></div>
+            <h1 id="docTitle">Manuscript</h1>
+          </div>
+          <div class="editor-surface" id="editorSurface"></div>
+          <div class="annotations" id="annotations"></div>
+        </div>
+      </section>
+
+      <aside id="briefRail" class="rail brief-rail" aria-labelledby="briefTitle">
+        <section id="briefContent" class="rail-content">
+          <div class="rail-head"><span>01 / BRIEF</span><h2 id="briefTitle">Product brief</h2></div>
+          <div id="skuMeta" class="product-meta"></div>
+          <h3 class="rail-label">Verified product facts</h3>
+          <div class="fact-list" id="factList"></div>
+        </section>
+      </aside>
+
+      <aside id="reviewRail" class="rail review-rail" aria-labelledby="reviewTitle">
+        <section id="reviewContent" class="rail-content">
+          <div class="rail-head"><span>02 / REVIEW</span><h2 id="reviewTitle">Review</h2></div>
+          <div id="ruleBox" class="audit-box"></div>
+          <div id="factInspector" class="detail-card" tabindex="-1" aria-live="polite"></div>
+          <div id="coverageBox" class="audit-box"></div>
+          <div class="versions">
+            <h3 class="rail-label">Version history</h3>
+            <div class="ver-list" id="verList"></div>
+          </div>
+          <button type="button" id="btnInjectBad" class="button minor-button">Test rules</button>
+        </section>
+      </aside>
     </main>
-    <footer class="footer-bar"><label class="approve-lbl"><input type="checkbox" id="approveCheck"><span>I have verified every product fact and claim boundary.</span></label><div class="foot-actions"><button type="button" id="btnReset" class="btn-dark-ghost">Reset</button><button type="button" id="btnExportMd" class="btn is-brass" disabled>Export Markdown</button></div></footer>
+
+    <footer class="footer-bar">
+      <div class="signoff"><span class="signoff-label">Sign-off</span><output id="approvalState"></output></div>
+      <label class="approve-lbl"><input type="checkbox" id="approveCheck"><span>I checked the facts and claim limits</span></label>
+      <div class="foot-actions">
+        <button type="button" id="btnReset" class="button minor-button">Reset</button>
+        <button type="button" id="btnExportMd" class="button button--primary" disabled>Export Markdown <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v7m-3-3 3 3 3-3M2 10h8" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+      </div>
+    </footer>
+    <p class="sr-only" id="announcement" role="status"></p>
   </div>
+
+  <dialog id="panel" aria-labelledby="panelTitle">
+    <div class="panel-top"><p id="panelTitle"></p><button type="button" class="button" id="closePanel">Close</button></div>
+    <div id="panelBody"></div>
+  </dialog>
+
   <script>
+    const T = {
+      "lang": "en",
+      "product": "Product",
+      "angle": "Writing angle",
+      "audience": "Audience / context",
+      "generate": "Generate draft",
+      "brief": "Product brief",
+      "review": "Review",
+      "facts": "Verified product facts",
+      "history": "Version history",
+      "close": "Close",
+      "write": "Write",
+      "proof": "Proof",
+      "diff": "Diff",
+      "test": "Test rules",
+      "save": "Save snapshot",
+      "reset": "Reset",
+      "approve": "I checked the facts and claim limits",
+      "export": "Export Markdown",
+      "manuscript": "Manuscript",
+      "doc": "Working copy",
+      "approval": "Sign-off",
+      "verified": "Approved",
+      "open": "Awaiting sign-off",
+      "blocked": "Needs revision",
+      "empty": "Write a draft first",
+      "rules": "Rule check",
+      "clear": "No demo rules triggered",
+      "ruleSummary": "Risk terms: {count}",
+      "checkNote": "Check every product claim against its source and limits before signing off.",
+      "coverage": "Product facts cited",
+      "cited": "Cited",
+      "uncited": "Not cited",
+      "source": "Source",
+      "boundary": "Claim limit",
+      "line": "Line {line}",
+      "risk": "Risk phrase",
+      "riskExplanation": "This phrase triggered a demo rule. Remove the promise or rewrite it using wording supported by the product source.",
+      "ruleAbsolute": "Rankings and absolute promises need independent evidence. Remove the ranking or guarantee and keep the verified product details.",
+      "rulePerformance": "Specific performance or results need a matching test or source. If none is available, use a verified specification or observable use.",
+      "ruleHealth": "Health uses and grades need evidence of the relevant qualification. Otherwise, describe the verified material or ordinary use.",
+      "edit": "Locate & revise",
+      "available": "Draft annotations",
+      "charCount": "{count} chars",
+      "current": "Current draft",
+      "base": "Compare with",
+      "initial": "Initial draft",
+      "edited": "Manual edit",
+      "saved": "Snapshot saved",
+      "unchanged": "No new changes",
+      "same": "No differences from this snapshot",
+      "selectNote": "Choose a fact or rule annotation to inspect its source and claim limits.",
+      "draftAria": "Editable manuscript",
+      "data": [
+        "Travel Tumbler",
+        "Desk Organizer"
+      ],
+      "delivered": "Approved copy",
+      "exportFacts": "Verified product facts",
+      "intro": "From product facts to approved copy",
+      "versions": "Snapshots"
+    };
     const SKUS = {
       tumbler: {
         name: 'Travel Tumbler · DEMO-CUP-01',
@@ -159,83 +186,7 @@
       },
     };
     const BANNED = ['strongest', 'number one', '100%', 'forever', 'zero leaks', '24-hour insulation', 'increases productivity'];
-    const state = { skuKey: 'tumbler', audience: 'Daily Commuters', angleIdx: 0, view: 'write', draft: '', versions: [], diffBaseIdx: 0, focusedFactId: 'F1', approved: false };
-    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const getSku = () => SKUS[state.skuKey];
-    const findBanned = t => BANNED.filter(b => t.toLowerCase().includes(b));
-    const citedFacts = t => getSku().facts.filter(f => t.toLowerCase().includes(f.match.toLowerCase()));
-
-    function initSku(key) {
-      state.skuKey = key;
-      const sku = getSku();
-      state.audience = sku.defaultAudience;
-      state.angleIdx = 0;
-      state.draft = sku.angles[0].body(state.audience);
-      state.versions = [{ label: 'v1 · Initial', text: state.draft }];
-      state.diffBaseIdx = 0;
-      state.focusedFactId = sku.facts[0].id;
-      state.approved = false;
-      document.getElementById('audInput').value = state.audience;
-      renderAll();
-    }
-    function renderAll() {
-      const sku = getSku();
-      document.querySelectorAll('#skuSwitch .sku-btn').forEach(b => b.classList.toggle('is-active', b.dataset.sku === state.skuKey));
-      document.getElementById('skuMeta').innerHTML = `<h3 class="sku-name">${esc(sku.name)}</h3><p class="sku-pos">${esc(sku.pos)}</p>`;
-      document.getElementById('angleList').innerHTML = sku.angles.map((a, i) => `<button type="button" class="angle-btn${i === state.angleIdx ? ' is-active' : ''}" data-angle="${i}"><span>${esc(a.title)}</span></button>`).join('');
-      const cited = new Set(citedFacts(state.draft).map(f => f.id));
-      document.getElementById('factList').innerHTML = sku.facts.map(f => `<button type="button" class="fact-item${cited.has(f.id) ? ' is-cited' : ''}${state.focusedFactId === f.id ? ' is-focus' : ''}" data-fact="${f.id}"><div class="fact-head"><span>[${f.id}] ${esc(f.key)}</span><span>${cited.has(f.id) ? 'CITED' : 'OPEN'}</span></div><div class="fact-val">${esc(f.val)}</div><div class="fact-src">${esc(f.source)}</div></button>`).join('');
-
-      document.querySelectorAll('#viewTabs .view-tab').forEach(b => b.classList.toggle('is-active', b.dataset.view === state.view));
-      document.getElementById('msHeaderLeft').textContent = `DRAFT 0${state.versions.length} · ${state.approved ? 'APPROVED' : 'WORKING'}`;
-      document.getElementById('msCharCount').textContent = `${state.draft.length} chars`;
-      const surf = document.getElementById('editorSurface');
-      if (state.view === 'write') {
-        surf.innerHTML = `<textarea id="draftArea" class="ms-textarea">${esc(state.draft)}</textarea>`;
-        document.getElementById('draftArea').addEventListener('input', e => { state.draft = e.target.value; state.approved = false; renderAll(); });
-      } else if (state.view === 'proof') {
-        let html = esc(state.draft);
-        for (const f of sku.facts) html = html.replace(new RegExp(esc(f.match), 'gi'), m => `<span class="fact-mark" data-fact="${f.id}">${m}<span class="fact-badge">${f.id}</span></span>`);
-        for (const b of findBanned(state.draft)) html = html.replace(new RegExp(esc(b), 'gi'), m => `<span class="risk-mark">${m}</span>`);
-        surf.innerHTML = `<div class="proof-view">${html}</div>`;
-      } else {
-        const base = state.versions[state.diffBaseIdx] || state.versions[0];
-        surf.innerHTML = `<div class="diff-bar"><span>Base:</span><select id="diffPicker">${state.versions.map((v, i) => `<option value="${i}" ${i === state.diffBaseIdx ? 'selected' : ''}>${esc(v.label)}</option>`).join('')}</select></div><div class="diff-view"><del class="diff-del">${esc(base.text)}</del>\n\n<ins class="diff-ins">${esc(state.draft)}</ins></div>`;
-        document.getElementById('diffPicker').addEventListener('change', e => { state.diffBaseIdx = Number(e.target.value); renderAll(); });
-      }
-
-      const bad = findBanned(state.draft);
-      const rb = document.getElementById('ruleBox');
-      rb.className = `audit-box ${bad.length ? 'is-warn' : 'is-ok'}`;
-      rb.innerHTML = `<div class="audit-head"><span>COMPLIANCE GATE</span><span>${bad.length ? 'BLOCKED' : 'CLEAR'}</span></div><p class="audit-msg">${bad.length ? 'Blocked phrases: ' + esc(bad.join(', ')) : 'No banned superlatives detected.'}</p>`;
-
-      const cList = citedFacts(state.draft);
-      const pct = Math.round((cList.length / sku.facts.length) * 100);
-      document.getElementById('coverageBox').innerHTML = `<div class="audit-head"><span>FACT COVERAGE</span><span class="tnum">${cList.length}/${sku.facts.length} (${pct}%)</span></div><div class="coverage-bar"><div class="coverage-fill" style="width:${pct}%"></div></div>`;
-      const f = sku.facts.find(x => x.id === state.focusedFactId) || sku.facts[0];
-      document.getElementById('factInspector').innerHTML = `<h4>[${f.id}] ${esc(f.val)}</h4><p>${esc(f.limit)}</p>`;
-      document.getElementById('verList').innerHTML = state.versions.map((v, i) => `<button type="button" class="ver-row${v.text === state.draft ? ' is-current' : ''}" data-ver="${i}"><span>${esc(v.label)}</span></button>`).join('');
-
-      const chk = document.getElementById('approveCheck');
-      chk.disabled = bad.length > 0 || !state.draft.trim();
-      if (chk.disabled) state.approved = false;
-      chk.checked = state.approved;
-      document.getElementById('btnExportMd').disabled = !state.approved || bad.length > 0;
-    }
-
-    document.getElementById('skuSwitch').addEventListener('click', e => { const b = e.target.closest('[data-sku]'); if (b) initSku(b.dataset.sku); });
-    document.getElementById('audInput').addEventListener('input', e => { state.audience = e.target.value; });
-    document.getElementById('angleList').addEventListener('click', e => { const b = e.target.closest('[data-angle]'); if (!b) return; state.angleIdx = Number(b.dataset.angle); state.draft = getSku().angles[state.angleIdx].body(state.audience || getSku().defaultAudience); state.versions.push({ label: `v${state.versions.length + 1}`, text: state.draft }); state.approved = false; renderAll(); });
-    document.getElementById('factList').addEventListener('click', e => { const b = e.target.closest('[data-fact]'); if (!b) return; state.focusedFactId = b.dataset.fact; renderAll(); });
-    document.getElementById('viewTabs').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (!b) return; state.view = b.dataset.view; renderAll(); });
-    document.getElementById('btnInjectBad').addEventListener('click', () => { state.draft += '\n100% zero leaks and strongest 24-hour insulation.'; state.view = 'proof'; state.approved = false; renderAll(); });
-    document.getElementById('btnSaveVer').addEventListener('click', () => { state.versions.push({ label: `v${state.versions.length + 1} · Edit`, text: state.draft }); renderAll(); });
-    document.getElementById('verList').addEventListener('click', e => { const b = e.target.closest('[data-ver]'); if (b) { state.draft = state.versions[Number(b.dataset.ver)].text; state.approved = false; renderAll(); } });
-    document.getElementById('approveCheck').addEventListener('change', e => { state.approved = e.target.checked; renderAll(); });
-    document.getElementById('btnReset').addEventListener('click', () => initSku(state.skuKey));
-    document.getElementById('btnExportMd').addEventListener('click', () => { const a = document.createElement('a'); a.download = `copyflow-${state.skuKey}.md`; a.href = URL.createObjectURL(new Blob([state.draft], { type: 'text/markdown' })); a.click(); });
-    window.addEventListener('keydown', e => { if (e.key === 'Escape' && window.parent !== window) window.parent.postMessage({ type: 'rizet-demo-close' }, '*'); });
-    initSku('tumbler');
   </script>
+  <script src="./copy-desk.js"></script>
 </body>
 </html>

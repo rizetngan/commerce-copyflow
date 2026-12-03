@@ -11,7 +11,7 @@ CommerceCopyFlow turns scattered prompts and one-off AI conversations into a reu
 
 ## Interactive demo
 
-Interactive sample brief, creative direction, versioned draft, rule check, approval and Markdown export; no live model call.
+Choose a sample product and writing angle, draft in the Copy Desk, and open Proof to inspect inline facts and rule annotations. Diff compares saved snapshots. Sign off to export Markdown. On phones the product brief and review move into drawers. No live model call.
 
 [**Live Demo**](https://rizetngan.github.io/commerce-copyflow/) · [Demo source](demo/index.html) · [Pages deployment status](https://github.com/rizetngan/commerce-copyflow/actions/workflows/demo-pages.yml)
 

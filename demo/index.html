@@ -5,433 +5,158 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="data:,">
-  <title>CommerceCopyFlow · Editorial Copy Desk</title>
-  <style>
-    :root {
-      --paper: #f3ede2;
-      --paper-soft: #faf6ee;
-      --paper-deep: #e8dfd0;
-      --ink: #221d18;
-      --ink-2: #5b5146;
-      --ink-3: #8c7f6f;
-      --walnut: #3b261a;
-      --walnut-deep: #24160e;
-      --brass: #b89154;
-      --brass-dark: #846433;
-      --terracotta: #a44d34;
-      --terracotta-soft: rgba(164, 77, 52, 0.12);
-      --olive: #566445;
-      --olive-soft: rgba(86, 100, 69, 0.13);
-      --line: rgba(59, 38, 26, 0.14);
-      --line-strong: rgba(59, 38, 26, 0.28);
-      --serif: Georgia, "Songti SC", "STSong", "Noto Serif SC", serif;
-      --sans: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-      --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
-    button, input, textarea, select { font-family: inherit; color: inherit; }
-    .tnum { font-variant-numeric: tabular-nums; }
-    :focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
-
-    .desk-app {
-      display: grid;
-      grid-template-rows: auto minmax(0, 1fr) auto;
-      height: 100vh;
-      width: 100vw;
-      overflow: hidden;
-      background-image: radial-gradient(rgba(59, 38, 26, 0.03) 1px, transparent 0);
-      background-size: 18px 18px;
-    }
-
-    /* Top Masthead */
-    .masthead {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 11px 20px;
-      background: var(--paper-soft);
-      border-bottom: 1px solid var(--line-strong);
-    }
-    .mast-left { display: flex; align-items: baseline; gap: 14px; min-width: 0; }
-    .mast-kicker { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--brass-dark); white-space: nowrap; }
-    .mast-title { margin: 0; font-family: var(--serif); font-size: 24px; font-weight: 400; color: var(--walnut-deep); letter-spacing: -0.01em; white-space: nowrap; }
-    .mast-right { display: flex; align-items: center; gap: 10px; }
-
-    .lang-seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 2px; overflow: hidden; }
-    .lang-seg a { padding: 4px 9px; font-family: var(--mono); font-size: 11px; text-decoration: none; color: var(--ink-2); }
-    .lang-seg a[aria-current="true"] { background: var(--walnut); color: var(--paper-soft); }
-
-    .repo-link { font-family: var(--mono); font-size: 11px; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line-strong); padding-bottom: 1px; }
-    .repo-link:hover { color: var(--walnut-deep); border-color: var(--walnut); }
-
-    /* 3-Column Editorial Desk */
-    .columns {
-      display: grid;
-      grid-template-columns: 280px minmax(0, 1fr) 316px;
-      min-height: 0;
-      overflow: hidden;
-    }
-    .col { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
-    .col + .col { border-left: 1px solid var(--line); }
-
-    .col-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      padding: 11px 16px 9px;
-      border-bottom: 1px solid var(--line);
-      background: rgba(250, 246, 238, 0.55);
-    }
-    .col-title { font-size: 12px; font-weight: 600; color: var(--walnut-deep); }
-    .col-code { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; color: var(--ink-3); }
-
-    .col-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    /* Left: Source SKU & Verified Facts */
-    .sku-switch { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line-strong); border-radius: 2px; overflow: hidden; }
-    .sku-btn { height: 30px; border: 0; background: transparent; font-size: 11px; color: var(--ink-2); cursor: pointer; }
-    .sku-btn + .sku-btn { border-left: 1px solid var(--line-strong); }
-    .sku-btn.is-active { background: var(--walnut); color: var(--paper-soft); }
-
-    .sku-meta {
-      padding: 10px 12px;
-      border: 1px solid var(--line);
-      background: var(--paper-soft);
-    }
-    .sku-name { font-family: var(--serif); font-size: 18px; color: var(--walnut-deep); margin: 0 0 3px; }
-    .sku-pos { font-size: 12px; color: var(--ink-2); margin: 0; line-height: 1.45; }
-
-    .field-lbl { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: var(--ink-3); margin-bottom: 5px; }
-    .ctrl-select, .ctrl-input {
-      width: 100%; height: 32px; padding: 0 9px;
-      border: 1px solid var(--line-strong); border-radius: 2px;
-      background: var(--paper-soft); font-size: 12px;
-    }
-
-    .angle-list { display: flex; flex-direction: column; gap: 5px; }
-    .angle-btn {
-      display: flex; align-items: baseline; justify-content: space-between;
-      padding: 7px 10px; border: 1px solid var(--line); border-radius: 2px;
-      background: transparent; font-size: 12px; text-align: left; cursor: pointer;
-      transition: border-color 140ms var(--ease), background 140ms var(--ease);
-    }
-    .angle-btn:hover { border-color: var(--walnut); background: rgba(59, 38, 26, 0.03); }
-    .angle-btn.is-active { background: var(--walnut); border-color: var(--walnut); color: var(--paper-soft); }
-    .angle-btn small { font-size: 10px; opacity: 0.72; }
-
-    .fact-list { display: flex; flex-direction: column; gap: 6px; }
-    .fact-item {
-      padding: 8px 10px;
-      border: 1px solid var(--line);
-      border-left: 2px solid var(--brass);
-      background: var(--paper-soft);
-      text-align: left;
-      cursor: pointer;
-      transition: border-color 140ms var(--ease), background 140ms var(--ease);
-    }
-    .fact-item:hover, .fact-item.is-focus { border-color: var(--walnut); border-left-color: var(--terracotta); background: #fffdf8; }
-    .fact-item.is-cited { border-left-color: var(--olive); }
-    .fact-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; color: var(--brass-dark); margin-bottom: 2px; }
-    .fact-item.is-cited .fact-head span:last-child { color: var(--olive); }
-    .fact-val { font-size: 12px; color: var(--ink); font-weight: 500; }
-    .fact-src { font-size: 10px; color: var(--ink-3); margin-top: 2px; }
-
-    /* Center: Publication Sheet Editor / Proof / Diff */
-    .editor-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 18px;
-      border-bottom: 1px solid var(--line);
-      background: var(--paper);
-    }
-    .view-tabs { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 2px; overflow: hidden; }
-    .view-tab { height: 28px; padding: 0 12px; border: 0; background: transparent; font-size: 12px; color: var(--ink-2); cursor: pointer; }
-    .view-tab + .view-tab { border-left: 1px solid var(--line-strong); }
-    .view-tab.is-active { background: var(--walnut); color: var(--paper-soft); }
-
-    .tool-actions { display: flex; align-items: center; gap: 7px; }
-    .btn {
-      height: 28px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 2px;
-      background: var(--paper-soft); font-size: 12px; cursor: pointer;
-      transition: background 140ms var(--ease), border-color 140ms var(--ease);
-    }
-    .btn:hover:not(:disabled) { border-color: var(--walnut); background: #fff; }
-    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
-    .btn.is-solid { background: var(--walnut); border-color: var(--walnut); color: var(--paper-soft); }
-    .btn.is-brass { background: var(--brass); border-color: var(--brass-dark); color: var(--walnut-deep); font-weight: 600; }
-
-    .sheet-stage {
-      flex: 1;
-      overflow-y: auto;
-      padding: 20px 26px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .manuscript {
-      width: min(680px, 100%);
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      background: #fcf9f2;
-      border: 1px solid var(--line-strong);
-      box-shadow: 0 12px 32px -24px rgba(36, 22, 14, 0.35);
-      padding: 26px 30px;
-      min-height: 360px;
-    }
-
-    .ms-kicker {
-      display: flex;
-      justify-content: space-between;
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      color: var(--ink-3);
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 16px;
-    }
-
-    .ms-textarea {
-      flex: 1;
-      width: 100%;
-      min-height: 260px;
-      border: 0;
-      outline: 0;
-      resize: none;
-      background: transparent;
-      font-family: var(--serif);
-      font-size: 17px;
-      line-height: 1.9;
-      color: var(--ink);
-    }
-
-    .proof-view, .diff-view {
-      font-family: var(--serif);
-      font-size: 17px;
-      line-height: 1.95;
-      color: var(--ink);
-      white-space: pre-wrap;
-    }
-
-    .fact-mark {
-      background: var(--olive-soft);
-      border-bottom: 1.5px solid var(--olive);
-      padding: 1px 2px;
-      cursor: pointer;
-    }
-    .fact-badge {
-      display: inline-block;
-      margin-left: 3px;
-      padding: 0 4px;
-      font-family: var(--mono);
-      font-size: 10px;
-      line-height: 1.5;
-      vertical-align: super;
-      background: var(--walnut);
-      color: var(--paper-soft);
-      border-radius: 1px;
-    }
-    .risk-mark {
-      background: var(--terracotta-soft);
-      border-bottom: 2px solid var(--terracotta);
-      color: var(--terracotta);
-      padding: 1px 2px;
-    }
-
-    .diff-ins { background: var(--olive-soft); color: #2f3b22; text-decoration: none; padding: 1px 2px; }
-    .diff-del { background: var(--terracotta-soft); color: var(--terracotta); text-decoration: line-through; padding: 1px 2px; }
-
-    .diff-bar {
-      display: flex; align-items: center; gap: 8px;
-      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
-      font-size: 12px; color: var(--ink-2);
-    }
-    .diff-bar select { height: 26px; padding: 0 8px; border: 1px solid var(--line-strong); background: var(--paper-soft); font-family: var(--mono); font-size: 11px; }
-
-    /* Right: Evidence Audit & Compliance Gate */
-    .audit-box {
-      padding: 12px;
-      border: 1px solid var(--line-strong);
-      background: var(--paper-soft);
-    }
-    .audit-box.is-warn { border-color: var(--terracotta); background: #fdf5f1; }
-    .audit-box.is-ok { border-color: var(--olive); }
-    .audit-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; margin-bottom: 6px; color: var(--ink-3); }
-    .audit-box.is-warn .audit-head { color: var(--terracotta); }
-    .audit-box.is-ok .audit-head { color: var(--olive); }
-    .audit-msg { font-size: 12px; line-height: 1.55; color: var(--ink); margin: 0; }
-
-    .coverage-bar { height: 3px; background: var(--line); margin-top: 8px; overflow: hidden; }
-    .coverage-fill { height: 100%; background: var(--olive); transition: width 200ms var(--ease); }
-
-    .detail-card {
-      padding: 11px 12px;
-      border: 1px solid var(--line);
-      background: var(--paper-soft);
-      font-size: 12px;
-      line-height: 1.55;
-    }
-    .detail-card h4 { margin: 0 0 4px; font-size: 12px; color: var(--walnut-deep); }
-    .detail-card p { margin: 0; color: var(--ink-2); }
-    .detail-meta { margin-top: 6px; font-family: var(--mono); font-size: 10px; color: var(--ink-3); }
-
-    .ver-list { display: flex; flex-direction: column; gap: 5px; }
-    .ver-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 6px 9px; border: 1px solid var(--line); background: var(--paper-soft);
-      font-family: var(--mono); font-size: 11px; cursor: pointer;
-    }
-    .ver-row.is-current { border-color: var(--walnut); background: #fffdf8; }
-
-    /* Bottom Footer: Human Approval & Export */
-    .footer-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 10px 20px;
-      background: var(--walnut-deep);
-      color: var(--paper-soft);
-      border-top: 1px solid #160d08;
-    }
-    .approve-lbl { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; cursor: pointer; }
-    .approve-lbl input { accent-color: var(--brass); }
-    .foot-actions { display: flex; align-items: center; gap: 8px; }
-    .btn-dark-ghost {
-      height: 28px; padding: 0 10px; border: 1px solid rgba(212, 176, 115, 0.35); border-radius: 2px;
-      background: transparent; color: var(--paper); font-size: 12px; cursor: pointer;
-    }
-    .btn-dark-ghost:hover:not(:disabled) { border-color: #e4c78d; }
-    .btn-dark-ghost:disabled { opacity: 0.38; cursor: not-allowed; }
-
-    @media (max-width: 980px) {
-      .desk-app { height: auto; min-height: 100vh; overflow: auto; }
-      .columns { grid-template-columns: 1fr; overflow: visible; }
-      .col + .col { border-left: 0; border-top: 1px solid var(--line); }
-      .masthead, .footer-bar { flex-wrap: wrap; }
-    }
-  </style>
+  <link rel="stylesheet" href="./copy-desk.css">
+  <title>CommerceCopyFlow · Copy Desk</title>
 </head>
 <body>
   <div class="desk-app">
     <header class="masthead">
-      <div class="mast-left">
-        <span class="mast-kicker">COMMERCE / COPY DESK</span>
-        <h1 class="mast-title">CommerceCopyFlow</h1>
-      </div>
-      <div class="mast-right">
-        <div class="lang-seg" aria-label="Language">
-          <a href="./" aria-current="true" id="zh">中文</a>
-          <a href="en.html" id="en">EN</a>
-        </div>
-        <a href="https://github.com/rizetngan/commerce-copyflow" target="_blank" rel="noopener" class="repo-link" id="repo">GitHub ↗</a>
-      </div>
+      <a class="brand" href="./" aria-label="CommerceCopyFlow">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="7" fill="currentColor"/><path d="M10 13h16M10 18h11M10 23h8m4 1 3 3 5-6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><strong>CommerceCopyFlow</strong><small>COPY DESK / 01</small></span>
+      </a>
+      <p class="mast-caption">从商品事实到可交付文案</p>
+      <nav class="mast-right" aria-label="Language &amp; GitHub">
+        <div class="lang-seg"><a href="./" hreflang="zh-CN" aria-current="true">中文</a><a href="en.html" hreflang="en" >EN</a></div>
+        <a href="https://github.com/rizetngan/commerce-copyflow" target="_blank" rel="noopener" class="repo-link">GitHub <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></a>
+      </nav>
     </header>
 
     <main class="columns">
-      <!-- Column 1: Source Profile & Verified Facts -->
-      <aside class="col" aria-label="商品事实档案">
-        <div class="col-head">
-          <span class="col-title">商品档案</span>
-          <span class="col-code">01 / SOURCE</span>
+      <form class="context-bar" id="draftContext">
+        <label><span>商品</span><select id="skuPicker"><option value="tumbler">通勤随行杯</option><option value="organizer">桌面收纳盒</option></select></label>
+        <label class="audience-field"><span>受众 / 场景</span><input id="audInput" autocomplete="off"></label>
+        <label><span>写作方向</span><select id="anglePicker" aria-describedby="angleHint"></select><span class="sr-only" id="angleHint"></span></label>
+        <button type="submit" class="button button--primary">生成草稿 <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+      </form>
+
+      <div class="utility" aria-label="文案稿纸">
+        <div class="view-tabs" id="viewTabs" aria-label="文案稿纸">
+          <button type="button" data-view="write" aria-pressed="true">撰写</button>
+          <button type="button" data-view="proof" aria-pressed="false">核对</button>
+          <button type="button" data-view="diff" aria-pressed="false">对比</button>
         </div>
-        <div class="col-body">
-          <div class="sku-switch" id="skuSwitch" role="tablist">
-            <button type="button" class="sku-btn is-active" data-sku="tumbler">通勤随行杯</button>
-            <button type="button" class="sku-btn" data-sku="organizer">三格桌面盒</button>
-          </div>
-
-          <div class="sku-meta" id="skuMeta"></div>
-
-          <div>
-            <label class="field-lbl" for="audInput">目标受众 / 场景</label>
-            <input id="audInput" class="ctrl-input" value="通勤上班族">
-          </div>
-
-          <div>
-            <span class="field-lbl">切入方向（点击生成初稿）</span>
-            <div class="angle-list" id="angleList"></div>
-          </div>
-
-          <div>
-            <span class="field-lbl">已核验商品事实（点击查看来源 / 核对）</span>
-            <div class="fact-list" id="factList"></div>
-          </div>
+        <div class="tools">
+          <button type="button" id="openBrief" class="button narrow-only" aria-haspopup="dialog">商品档案</button>
+          <button type="button" id="openReview" class="button narrow-only" aria-haspopup="dialog">审阅<span id="reviewCount" class="review-count" hidden></span></button>
+          <button type="button" id="btnSaveVer" class="button">保存快照</button>
         </div>
-      </aside>
+      </div>
 
-      <!-- Column 2: Editorial Manuscript Editor / Proof / Diff -->
-      <section class="col" aria-label="编辑稿纸工作区">
-        <div class="editor-toolbar">
-          <div class="view-tabs" id="viewTabs" role="tablist">
-            <button type="button" class="view-tab is-active" data-view="write">编辑稿纸</button>
-            <button type="button" class="view-tab" data-view="proof">事实溯源</button>
-            <button type="button" class="view-tab" data-view="diff">版本对比</button>
+      <section class="editor" aria-labelledby="docTitle">
+        <div class="manuscript">
+          <div class="document-head">
+            <div class="document-meta"><span id="msHeaderLeft"></span><span id="msCharCount"></span></div>
+            <h1 id="docTitle">文案稿纸</h1>
           </div>
-          <div class="tool-actions">
-            <button type="button" id="btnInjectBad" class="btn" title="插入违禁词测试实时合规拦截">测试违禁词</button>
-            <button type="button" id="btnSaveVer" class="btn is-solid">保存快照</button>
-          </div>
-        </div>
-
-        <div class="sheet-stage">
-          <article class="manuscript">
-            <div class="ms-kicker tnum">
-              <span id="msHeaderLeft">DRAFT 01 · UNAPPROVED</span>
-              <span id="msCharCount">0 字</span>
-            </div>
-            <div id="editorSurface" style="flex:1;display:flex;flex-direction:column;"></div>
-          </article>
+          <div class="editor-surface" id="editorSurface"></div>
+          <div class="annotations" id="annotations"></div>
         </div>
       </section>
 
-      <!-- Column 3: Evidence Audit, Compliance Rule Gate & Version History -->
-      <aside class="col" aria-label="事实依据与合规审核">
-        <div class="col-head">
-          <span class="col-title">核验与依据</span>
-          <span class="col-code">03 / EVIDENCE</span>
-        </div>
-        <div class="col-body">
-          <div id="ruleBox" class="audit-box is-ok"></div>
-          <div id="coverageBox" class="audit-box"></div>
-          <div id="factInspector" class="detail-card"></div>
+      <aside id="briefRail" class="rail brief-rail" aria-labelledby="briefTitle">
+        <section id="briefContent" class="rail-content">
+          <div class="rail-head"><span>01 / BRIEF</span><h2 id="briefTitle">商品档案</h2></div>
+          <div id="skuMeta" class="product-meta"></div>
+          <h3 class="rail-label">已核验的事实</h3>
+          <div class="fact-list" id="factList"></div>
+        </section>
+      </aside>
 
-          <div>
-            <span class="field-lbl">已保存版本历史</span>
+      <aside id="reviewRail" class="rail review-rail" aria-labelledby="reviewTitle">
+        <section id="reviewContent" class="rail-content">
+          <div class="rail-head"><span>02 / REVIEW</span><h2 id="reviewTitle">审阅</h2></div>
+          <div id="ruleBox" class="audit-box"></div>
+          <div id="factInspector" class="detail-card" tabindex="-1" aria-live="polite"></div>
+          <div id="coverageBox" class="audit-box"></div>
+          <div class="versions">
+            <h3 class="rail-label">版本记录</h3>
             <div class="ver-list" id="verList"></div>
           </div>
-        </div>
+          <button type="button" id="btnInjectBad" class="button minor-button">测试规则</button>
+        </section>
       </aside>
     </main>
 
     <footer class="footer-bar">
-      <label class="approve-lbl">
-        <input type="checkbox" id="approveCheck">
-        <span id="approveText">我已核对正文中的商品事实与合规边界，批准交付</span>
-      </label>
+      <div class="signoff"><span class="signoff-label">交付签批</span><output id="approvalState"></output></div>
+      <label class="approve-lbl"><input type="checkbox" id="approveCheck"><span>我已核对事实和表述边界</span></label>
       <div class="foot-actions">
-        <button type="button" id="btnReset" class="btn-dark-ghost">重置工作台</button>
-        <button type="button" id="btnExportMd" class="btn is-brass" disabled>导出定稿 Markdown</button>
+        <button type="button" id="btnReset" class="button minor-button">重置</button>
+        <button type="button" id="btnExportMd" class="button button--primary" disabled>导出 Markdown <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v7m-3-3 3 3 3-3M2 10h8" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
       </div>
     </footer>
+    <p class="sr-only" id="announcement" role="status"></p>
   </div>
 
+  <dialog id="panel" aria-labelledby="panelTitle">
+    <div class="panel-top"><p id="panelTitle"></p><button type="button" class="button" id="closePanel">关闭</button></div>
+    <div id="panelBody"></div>
+  </dialog>
+
   <script>
+    const T = {
+      "lang": "zh-CN",
+      "product": "商品",
+      "angle": "写作方向",
+      "audience": "受众 / 场景",
+      "generate": "生成草稿",
+      "brief": "商品档案",
+      "review": "审阅",
+      "facts": "已核验的事实",
+      "history": "版本记录",
+      "close": "关闭",
+      "write": "撰写",
+      "proof": "核对",
+      "diff": "对比",
+      "test": "测试规则",
+      "save": "保存快照",
+      "reset": "重置",
+      "approve": "我已核对事实和表述边界",
+      "export": "导出 Markdown",
+      "manuscript": "文案稿纸",
+      "doc": "工作文稿",
+      "approval": "交付签批",
+      "verified": "已签批",
+      "open": "待签批",
+      "blocked": "待修正",
+      "empty": "需填写正文",
+      "rules": "规则检查",
+      "clear": "未命中禁用表述",
+      "ruleSummary": "风险项：{count} 类",
+      "checkNote": "签批前请核对每项商品事实，确认正文没有超出来源支持的范围。",
+      "coverage": "引用的商品事实",
+      "cited": "已引用",
+      "uncited": "未引用",
+      "source": "来源",
+      "boundary": "表述边界",
+      "line": "第 {line} 行",
+      "risk": "风险表述",
+      "riskExplanation": "该表述命中了示例规则。可删去这项承诺，或用商品来源能支持的表述改写。",
+      "ruleAbsolute": "排名或绝对承诺需要独立依据。删去比较级或保证，保留已核验的产品细节。",
+      "rulePerformance": "具体性能或效果需要对应的测试或来源。没有依据时，可只写结构、规格或可观察到的用途。",
+      "ruleHealth": "医疗用途或等级需要对应的资质与证明。没有依据时，改写为已核验的普通材质或用途。",
+      "edit": "定位并改写",
+      "available": "文中批注",
+      "charCount": "{count} 字",
+      "current": "当前稿件",
+      "base": "对照版本",
+      "initial": "初始生成",
+      "edited": "人工修订",
+      "saved": "已保存快照",
+      "unchanged": "没有新修改",
+      "same": "与所选版本一致",
+      "selectNote": "选择一条事实或规则批注，在此查看依据与表述边界。",
+      "draftAria": "可编辑文案正文",
+      "data": [
+        "通勤随行杯",
+        "桌面收纳盒"
+      ],
+      "delivered": "定稿正文",
+      "exportFacts": "核验事实依据",
+      "intro": "从商品事实到可交付文案",
+      "versions": "快照"
+    };
     const SKUS = {
       tumbler: {
         name: '通勤随行杯 · DEMO-CUP-01',
@@ -464,287 +189,8 @@
       },
     };
 
-    const BANNED_TERMS = ['最强', '第一', '100%', '永久', '治愈', '零泄漏', '24小时保温', '提升效率', '医用级'];
-
-    const state = {
-      skuKey: 'tumbler',
-      audience: '通勤上班族',
-      angleIdx: 0,
-      view: 'write',
-      draft: '',
-      versions: [],
-      diffBaseIdx: 0,
-      focusedFactId: 'F1',
-      approved: false,
-    };
-
-    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-    function getSku() { return SKUS[state.skuKey]; }
-    function findBanned(text) {
-      const low = text.toLowerCase();
-      return BANNED_TERMS.filter(term => low.includes(term.toLowerCase()));
-    }
-    function citedFacts(text) {
-      return getSku().facts.filter(f => text.includes(f.match));
-    }
-
-    function computeDiffTokens(oldStr, newStr) {
-      const a = Array.from(oldStr);
-      const b = Array.from(newStr);
-      const m = a.length, n = b.length;
-      if (m * n > 280000) return [{ t: 'del', v: oldStr }, { t: 'ins', v: newStr }];
-      const dp = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
-      for (let i = m - 1; i >= 0; i--) {
-        for (let j = n - 1; j >= 0; j--) {
-          dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
-        }
-      }
-      const out = [];
-      let i = 0, j = 0;
-      const push = (t, ch) => {
-        if (out.length && out[out.length - 1].t === t) out[out.length - 1].v += ch;
-        else out.push({ t, v: ch });
-      };
-      while (i < m && j < n) {
-        if (a[i] === b[j]) { push('eq', a[i]); i++; j++; }
-        else if (dp[i + 1][j] >= dp[i][j + 1]) { push('del', a[i]); i++; }
-        else { push('ins', b[j]); j++; }
-      }
-      while (i < m) { push('del', a[i++]); }
-      while (j < n) { push('ins', b[j++]); }
-      return out;
-    }
-
-    function initSku(key) {
-      state.skuKey = key;
-      const sku = getSku();
-      state.audience = sku.defaultAudience;
-      state.angleIdx = 0;
-      state.draft = sku.angles[0].body(state.audience);
-      state.versions = [{ label: 'v1 · 初始生成', text: state.draft }];
-      state.diffBaseIdx = 0;
-      state.focusedFactId = sku.facts[0].id;
-      state.approved = false;
-      document.getElementById('audInput').value = state.audience;
-      renderAll();
-    }
-
-    function renderSourceCol() {
-      const sku = getSku();
-      document.querySelectorAll('#skuSwitch .sku-btn').forEach(b => b.classList.toggle('is-active', b.dataset.sku === state.skuKey));
-      document.getElementById('skuMeta').innerHTML = `<h3 class="sku-name">${esc(sku.name)}</h3><p class="sku-pos">${esc(sku.pos)}</p>`;
-
-      const angleEl = document.getElementById('angleList');
-      angleEl.innerHTML = sku.angles.map((a, i) => `
-        <button type="button" class="angle-btn${i === state.angleIdx ? ' is-active' : ''}" data-angle="${i}">
-          <span>${esc(a.title)}</span><small>${esc(a.hint)}</small>
-        </button>
-      `).join('');
-
-      const cited = new Set(citedFacts(state.draft).map(f => f.id));
-      document.getElementById('factList').innerHTML = sku.facts.map(f => `
-        <button type="button" class="fact-item${cited.has(f.id) ? ' is-cited' : ''}${state.focusedFactId === f.id ? ' is-focus' : ''}" data-fact="${f.id}">
-          <div class="fact-head"><span>[${f.id}] ${esc(f.key)}</span><span>${cited.has(f.id) ? '已引用' : '未提及'}</span></div>
-          <div class="fact-val">${esc(f.val)}</div>
-          <div class="fact-src">${esc(f.source)}</div>
-        </button>
-      `).join('');
-    }
-
-    function renderProofHtml() {
-      let html = esc(state.draft);
-      for (const f of getSku().facts) {
-        const safe = esc(f.match);
-        if (safe && html.includes(safe)) {
-          html = html.split(safe).join(`<span class="fact-mark" data-fact="${f.id}">${safe}<span class="fact-badge">${f.id}</span></span>`);
-        }
-      }
-      for (const bad of findBanned(state.draft)) {
-        const safe = esc(bad);
-        html = html.split(safe).join(`<span class="risk-mark">${safe}</span>`);
-      }
-      return html;
-    }
-
-    function renderEditor() {
-      document.querySelectorAll('#viewTabs .view-tab').forEach(b => b.classList.toggle('is-active', b.dataset.view === state.view));
-      document.getElementById('msHeaderLeft').textContent = `DRAFT 0${state.versions.length} · ${state.approved ? 'APPROVED' : 'WORKING COPY'}`;
-      document.getElementById('msCharCount').textContent = `${state.draft.length} 字`;
-
-      const surface = document.getElementById('editorSurface');
-      if (state.view === 'write') {
-        surface.innerHTML = `<textarea id="draftArea" class="ms-textarea" aria-label="可编辑文案正文">${esc(state.draft)}</textarea>`;
-        const ta = document.getElementById('draftArea');
-        ta.addEventListener('input', e => {
-          state.draft = e.target.value;
-          state.approved = false;
-          document.getElementById('msCharCount').textContent = `${state.draft.length} 字`;
-          renderSourceCol();
-          renderEvidenceCol();
-          renderFooter();
-        });
-      } else if (state.view === 'proof') {
-        surface.innerHTML = `<div class="proof-view" id="proofBody">${renderProofHtml()}</div>`;
-        surface.querySelectorAll('.fact-mark').forEach(el => {
-          el.addEventListener('click', () => {
-            state.focusedFactId = el.dataset.fact;
-            renderSourceCol();
-            renderEvidenceCol();
-          });
-        });
-      } else {
-        const baseVer = state.versions[state.diffBaseIdx] || state.versions[0];
-        const tokens = computeDiffTokens(baseVer.text, state.draft);
-        const diffHtml = tokens.map(tk => {
-          if (tk.t === 'ins') return `<ins class="diff-ins">${esc(tk.v)}</ins>`;
-          if (tk.t === 'del') return `<del class="diff-del">${esc(tk.v)}</del>`;
-          return esc(tk.v);
-        }).join('');
-        surface.innerHTML = `
-          <div class="diff-bar">
-            <span>对照基线：</span>
-            <select id="diffPicker">${state.versions.map((v, i) => `<option value="${i}" ${i === state.diffBaseIdx ? 'selected' : ''}>${esc(v.label)}</option>`).join('')}</select>
-            <span>→ 当前稿件</span>
-          </div>
-          <div class="diff-view">${diffHtml}</div>
-        `;
-        document.getElementById('diffPicker').addEventListener('change', e => {
-          state.diffBaseIdx = Number(e.target.value);
-          renderEditor();
-        });
-      }
-    }
-
-    function renderEvidenceCol() {
-      const sku = getSku();
-      const banned = findBanned(state.draft);
-      const ruleBox = document.getElementById('ruleBox');
-      if (banned.length) {
-        ruleBox.className = 'audit-box is-warn';
-        ruleBox.innerHTML = `<div class="audit-head"><span>COMPLIANCE GATE</span><span>拦截 · ${banned.length} 处</span></div><p class="audit-msg">命中高风险禁用表述：<strong>${esc(banned.join('、'))}</strong>。请删改夸大承诺后再签批导出。</p>`;
-      } else {
-        ruleBox.className = 'audit-box is-ok';
-        ruleBox.innerHTML = `<div class="audit-head"><span>COMPLIANCE GATE</span><span>规则通过</span></div><p class="audit-msg">未命中夸大或绝对化禁用词；最终交付仍需人工复核事实边界。</p>`;
-      }
-
-      const cited = citedFacts(state.draft);
-      const pct = Math.round((cited.length / sku.facts.length) * 100);
-      document.getElementById('coverageBox').innerHTML = `
-        <div class="audit-head"><span>FACT COVERAGE</span><span class="tnum">${cited.length} / ${sku.facts.length} (${pct}%)</span></div>
-        <p class="audit-msg">${cited.length ? '正文已引用：' + cited.map(f => `[${f.id}] ${f.key}`).join(' · ') : '当前正文尚未引用任何已核验商品事实。'}</p>
-        <div class="coverage-bar"><div class="coverage-fill" style="width:${pct}%"></div></div>
-      `;
-
-      const f = sku.facts.find(x => x.id === state.focusedFactId) || sku.facts[0];
-      document.getElementById('factInspector').innerHTML = `
-        <h4>[${f.id}] ${esc(f.key)} — ${esc(f.val)}</h4>
-        <p><strong>边界约束：</strong>${esc(f.limit)}</p>
-        <div class="detail-meta">来源：${esc(f.source)}</div>
-      `;
-
-      document.getElementById('verList').innerHTML = state.versions.map((v, i) => `
-        <button type="button" class="ver-row${v.text === state.draft ? ' is-current' : ''}" data-ver="${i}">
-          <span>${esc(v.label)}</span><span>${v.text.length} 字</span>
-        </button>
-      `).join('');
-    }
-
-    function renderFooter() {
-      const banned = findBanned(state.draft);
-      const chk = document.getElementById('approveCheck');
-      const exp = document.getElementById('btnExportMd');
-      chk.disabled = banned.length > 0 || !state.draft.trim();
-      if (chk.disabled) state.approved = false;
-      chk.checked = state.approved;
-      exp.disabled = !state.approved || banned.length > 0;
-    }
-
-    function renderAll() {
-      renderSourceCol();
-      renderEditor();
-      renderEvidenceCol();
-      renderFooter();
-    }
-
-    document.getElementById('skuSwitch').addEventListener('click', e => {
-      const btn = e.target.closest('[data-sku]');
-      if (btn) initSku(btn.dataset.sku);
-    });
-    document.getElementById('audInput').addEventListener('input', e => {
-      state.audience = e.target.value;
-    });
-    document.getElementById('angleList').addEventListener('click', e => {
-      const btn = e.target.closest('[data-angle]');
-      if (!btn) return;
-      state.angleIdx = Number(btn.dataset.angle);
-      state.draft = getSku().angles[state.angleIdx].body(state.audience || getSku().defaultAudience);
-      state.versions.push({ label: `v${state.versions.length + 1} · ${getSku().angles[state.angleIdx].title}`, text: state.draft });
-      state.approved = false;
-      renderAll();
-    });
-    document.getElementById('factList').addEventListener('click', e => {
-      const btn = e.target.closest('[data-fact]');
-      if (!btn) return;
-      state.focusedFactId = btn.dataset.fact;
-      renderSourceCol();
-      renderEvidenceCol();
-    });
-    document.getElementById('viewTabs').addEventListener('click', e => {
-      const btn = e.target.closest('[data-view]');
-      if (!btn) return;
-      state.view = btn.dataset.view;
-      renderEditor();
-    });
-    document.getElementById('btnInjectBad').addEventListener('click', () => {
-      if (!state.draft.includes('零泄漏')) {
-        state.draft += '\n承诺 100% 零泄漏与 24小时保温，全网最强体验。';
-        state.approved = false;
-        state.view = 'proof';
-        renderAll();
-      }
-    });
-    document.getElementById('btnSaveVer').addEventListener('click', () => {
-      if (state.versions[state.versions.length - 1]?.text !== state.draft) {
-        state.versions.push({ label: `v${state.versions.length + 1} · 人工修订`, text: state.draft });
-        renderEvidenceCol();
-        renderEditor();
-      }
-    });
-    document.getElementById('verList').addEventListener('click', e => {
-      const btn = e.target.closest('[data-ver]');
-      if (!btn) return;
-      const v = state.versions[Number(btn.dataset.ver)];
-      if (v) {
-        state.draft = v.text;
-        state.approved = false;
-        renderAll();
-      }
-    });
-    document.getElementById('approveCheck').addEventListener('change', e => {
-      state.approved = e.target.checked;
-      renderEditor();
-      renderFooter();
-    });
-    document.getElementById('btnReset').addEventListener('click', () => initSku(state.skuKey));
-    document.getElementById('btnExportMd').addEventListener('click', () => {
-      const sku = getSku();
-      const cited = citedFacts(state.draft).map(f => `- [${f.id}] ${f.key}：${f.val}（${f.source}）`).join('\n');
-      const md = `# ${sku.name}\n\n## 定稿正文\n\n${state.draft}\n\n## 核验事实依据\n${cited}\n`;
-      const a = document.createElement('a');
-      a.download = `copyflow-${state.skuKey}-v${state.versions.length}.md`;
-      a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown;charset=utf-8' }));
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 500);
-    });
-
-    window.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && window.parent !== window) {
-        window.parent.postMessage({ type: 'rizet-demo-close' }, '*');
-      }
-    });
-
-    initSku('tumbler');
+    const BANNED = ['最强', '第一', '100%', '永久', '治愈', '零泄漏', '24小时保温', '提升效率', '医用级'];
   </script>
+  <script src="./copy-desk.js"></script>
 </body>
 </html>

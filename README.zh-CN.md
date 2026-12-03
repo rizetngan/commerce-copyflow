@@ -11,7 +11,7 @@ CommerceCopyFlow 将商品知识、创作方向、文案方法论、质量审核
 
 ## 交互演示
 
-示例任务、创意方向、文案迭代、规则检查、审批及 Markdown 导出；不调用实时模型。
+在文案工作台选择商品和方向，直接撰写或切到「核对」查看行内事实与规则批注。「对比」可查看快照差异，签批后可导出 Markdown。手机上从抽屉查看档案和审阅，不调用实时模型。
 
 [**在线体验**](https://rizetngan.github.io/commerce-copyflow/) · [查看 Demo 源码](demo/index.html) · [Pages 部署状态](https://github.com/rizetngan/commerce-copyflow/actions/workflows/demo-pages.yml)
 
