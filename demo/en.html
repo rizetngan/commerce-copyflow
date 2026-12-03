@@ -1,16 +1,241 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>CommerceCopyFlow · Interactive Demo</title><style>
-:root{--ink:#202a29;--muted:#64736e;--line:#dce2da;--paper:#f5f6f1;--accent:#316450;--white:#fff;--radius:16px}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button,a,input,textarea,select{outline-offset:4px}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:10px 15px;background:var(--white);color:var(--ink);transition:background .18s,transform .18s}button:hover:not(:disabled){background:#e9eee8;transform:translateY(-1px)}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:var(--accent);color:white;border-color:var(--accent)}.primary:hover:not(:disabled){background:var(--ink)}a{color:var(--accent)}header{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:22px 26px;border-bottom:1px solid var(--line);gap:14px}.brand{font-weight:750;letter-spacing:-.03em}.tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}main{max-width:1180px;padding:42px 26px 70px;margin:auto}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,52px);line-height:1.13;letter-spacing:-.055em;font-weight:680}h2{font-size:25px;letter-spacing:-.035em;line-height:1.25}h3{font-size:16px}p{margin-top:9px}.muted,small{color:var(--muted)}.hero{margin-bottom:30px}.hero p{max-width:700px}.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px;align-items:start}.panel{border:1px solid var(--line);border-radius:var(--radius);padding:25px;background:var(--white)}.steps{display:grid;gap:8px}.steps button{text-align:left;background:transparent;border-color:transparent;padding:13px;display:flex;gap:12px;align-items:center}.steps button.active{background:var(--white);border-color:var(--line);font-weight:650}.steps .num{font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums}.field{display:grid;gap:7px;margin:18px 0}.field label{font-weight:650;font-size:13px}input,textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:#fbfcfa}textarea{min-height:115px;resize:vertical}.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.spread{justify-content:space-between}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}.choice{display:block;text-align:left;min-height:85px}.choice.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:#f7faf6}.rule{height:1px;background:var(--line);margin:22px 0}.actions{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}.paper{background:#faf7ef;border:1px solid #e9e0ce;border-radius:10px;padding:24px;margin:18px 0;color:#433d31}.paper p{font-family:Georgia,"Songti SC",serif;font-size:18px;line-height:1.95}.pill{font-size:12px;display:inline-block;padding:4px 9px;border-radius:20px;background:#edf2eb;color:var(--accent)}.note{border-left:3px solid var(--accent);padding:8px 13px;background:#f6f8f4;margin:12px 0}.warn{color:#9d432b}.kpi{font-size:32px;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:12px 8px}th{font-size:12px;color:var(--muted)}.bar{height:7px;border-radius:5px;background:var(--accent)}.stage{animation:appear .25s ease both}@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}@media(max-width:720px){main{padding:27px 15px 45px}header{padding:14px 15px}.layout{grid-template-columns:1fr}.steps{display:flex;overflow:auto;gap:3px}.steps button{white-space:nowrap;padding:9px}.panel{padding:18px}.cards{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}} header{padding:18px 26px;max-width:none;position:relative;background:var(--paper);border-bottom:1px solid var(--line)}header>div:first-child{display:flex;align-items:center;gap:12px}.brand{font-size:16px}.brand-mark{width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:750}.header-actions{display:flex;align-items:center;gap:14px}.header-actions a{font-size:13px;text-decoration:none;color:var(--muted)}.header-actions a:hover{color:var(--accent)}.hero{margin-bottom:25px}.hero .tag{display:block;margin-bottom:9px;letter-spacing:.15em;font-size:10px;font-weight:650}.layout{grid-template-columns:215px minmax(0,1fr);gap:26px}#screen{min-height:420px;padding:30px}.steps{position:sticky;top:16px}.steps button{min-height:48px}.steps button:disabled{opacity:.56}.steps button.active .num{font-weight:700}.progress-track{height:3px;background:var(--line);border-radius:4px;margin:9px 12px 14px;overflow:hidden}.progress-track i{display:block;height:100%;background:var(--accent);transition:width .25s ease}.stage{animation:none}#screen>*{animation:appear .24s ease both}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.actions{border-top:1px solid var(--line);padding-top:20px;margin-top:28px}.note{border-radius:0 7px 7px 0}.field label,label{font-size:13px;font-weight:600}.kpi{overflow-wrap:anywhere}.reset{font-size:12px;color:var(--muted);border:0;background:transparent;padding:7px 12px}.reset:hover{color:var(--ink)}@media(max-width:720px){header{padding:12px 14px}.header-actions{gap:9px}.header-actions #repo{font-size:11px}.brand{font-size:13px}.brand-mark{width:30px;height:30px}.layout{grid-template-columns:1fr;gap:12px}.steps{position:static;display:flex;overflow:auto}.steps button{min-height:38px;gap:6px}.progress-track{display:none}#screen{padding:18px;min-height:0}.hero{margin-bottom:14px}.hero .tag{font-size:10px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}body{--paper:#edf1ec;--white:#fff;--ink:#1f352b;--muted:#64796b;--line:#d6dfd6;--accent:#2d6b51}.steps button.active{background:#dfebe1;border-color:#c6dbcd}.choice{position:relative;padding:18px 16px;min-height:112px}.choice.on:after{content:"✓";position:absolute;right:12px;top:10px;color:var(--accent);font-weight:800}.choice h3{padding-right:16px}.paper{background:#f5f7f3;border-color:#dde6da;line-height:1.8}.field textarea{font-size:16px;line-height:1.9}.product-card{display:grid;grid-template-columns:104px 1fr;gap:20px;align-items:center;background:#f1f5ef;border:1px solid var(--line);border-radius:14px;padding:18px;margin:22px 0}.product-art{height:106px;display:grid;place-items:center;background:#dfe8dd;border-radius:10px}.fact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.fact-grid div{font-size:13px;padding:9px;border-top:1px solid #cbd9cd}.version-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.version-row select{max-width:360px}@media(max-width:620px){.product-card{grid-template-columns:70px 1fr;padding:12px;gap:12px}.product-art{height:80px}.fact-grid{grid-template-columns:1fr;gap:0}}.lang-switch{display:flex;align-items:center;gap:4px;padding:3px;border:1px solid var(--line);border-radius:7px}.lang-switch a{padding:3px 7px;border-radius:4px;font-size:12px}.lang-switch a[aria-current=true]{background:var(--accent);color:#fff}@media(max-width:440px){header>div:first-child{gap:7px}.brand{max-width:135px;line-height:1.25}.header-actions{gap:7px}.brand-mark{display:none}.lang-switch a{padding:3px 6px}}</style></head><body><header><div><span class="brand-mark" aria-hidden="true">CF</span><div><div class="brand">CommerceCopyFlow</div><div class="tag">Rizet Ngan</div></div></div><div class="header-actions"><div class="lang-switch" aria-label="Language"><a href="./" id="zh">中文</a><a href="en.html" aria-current="true" id="en">EN</a></div><a href="../" id="repo">GitHub ↗</a></div></header><main><div class="hero"><span class="tag">INTERACTIVE DEMO</span><h1>Every draft starts with evidence.</h1></div><div class="layout"><nav class="steps" id="steps" aria-label="Demo steps"></nav><section class="panel stage" id="screen" aria-live="polite"></section></div></main><script>
-const $=s=>document.querySelector(s),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])),download=(name,data,type="text/plain")=>{const a=document.createElement("a"),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <title>CommerceCopyFlow · Editorial Copy Desk</title>
+  <style>
+    :root {
+      --paper: #f3ede2;
+      --paper-soft: #faf6ee;
+      --ink: #221d18;
+      --ink-2: #5b5146;
+      --ink-3: #8c7f6f;
+      --walnut: #3b261a;
+      --walnut-deep: #24160e;
+      --brass: #b89154;
+      --brass-dark: #846433;
+      --terracotta: #a44d34;
+      --terracotta-soft: rgba(164, 77, 52, 0.12);
+      --olive: #566445;
+      --olive-soft: rgba(86, 100, 69, 0.13);
+      --line: rgba(59, 38, 26, 0.14);
+      --line-strong: rgba(59, 38, 26, 0.28);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    button, input, textarea, select { font-family: inherit; color: inherit; }
+    .tnum { font-variant-numeric: tabular-nums; }
+    :focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+    .desk-app { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100vh; width: 100vw; overflow: hidden; background-image: radial-gradient(rgba(59, 38, 26, 0.03) 1px, transparent 0); background-size: 18px 18px; }
+    .masthead { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 11px 20px; background: var(--paper-soft); border-bottom: 1px solid var(--line-strong); }
+    .mast-left { display: flex; align-items: baseline; gap: 14px; }
+    .mast-kicker { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--brass-dark); }
+    .mast-title { margin: 0; font-family: var(--serif); font-size: 24px; font-weight: 400; color: var(--walnut-deep); }
+    .mast-right { display: flex; align-items: center; gap: 10px; }
+    .lang-seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 2px; overflow: hidden; }
+    .lang-seg a { padding: 4px 9px; font-family: var(--mono); font-size: 11px; text-decoration: none; color: var(--ink-2); }
+    .lang-seg a[aria-current="true"] { background: var(--walnut); color: var(--paper-soft); }
+    .repo-link { font-family: var(--mono); font-size: 11px; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+    .columns { display: grid; grid-template-columns: 280px minmax(0, 1fr) 316px; min-height: 0; overflow: hidden; }
+    .col { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+    .col + .col { border-left: 1px solid var(--line); }
+    .col-head { display: flex; align-items: baseline; justify-content: space-between; padding: 11px 16px 9px; border-bottom: 1px solid var(--line); background: rgba(250, 246, 238, 0.55); }
+    .col-title { font-size: 12px; font-weight: 600; color: var(--walnut-deep); }
+    .col-code { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; color: var(--ink-3); }
+    .col-body { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+    .sku-switch { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line-strong); border-radius: 2px; overflow: hidden; }
+    .sku-btn { height: 30px; border: 0; background: transparent; font-size: 11px; color: var(--ink-2); cursor: pointer; }
+    .sku-btn + .sku-btn { border-left: 1px solid var(--line-strong); }
+    .sku-btn.is-active { background: var(--walnut); color: var(--paper-soft); }
+    .sku-meta { padding: 10px 12px; border: 1px solid var(--line); background: var(--paper-soft); }
+    .sku-name { font-family: var(--serif); font-size: 17px; color: var(--walnut-deep); margin: 0 0 3px; }
+    .sku-pos { font-size: 12px; color: var(--ink-2); margin: 0; line-height: 1.45; }
+    .field-lbl { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: var(--ink-3); margin-bottom: 5px; }
+    .ctrl-input { width: 100%; height: 32px; padding: 0 9px; border: 1px solid var(--line-strong); border-radius: 2px; background: var(--paper-soft); font-size: 12px; }
+    .angle-list, .fact-list, .ver-list { display: flex; flex-direction: column; gap: 6px; }
+    .angle-btn { display: flex; justify-content: space-between; padding: 7px 10px; border: 1px solid var(--line); border-radius: 2px; background: transparent; font-size: 12px; text-align: left; cursor: pointer; }
+    .angle-btn.is-active { background: var(--walnut); border-color: var(--walnut); color: var(--paper-soft); }
+    .fact-item { padding: 8px 10px; border: 1px solid var(--line); border-left: 2px solid var(--brass); background: var(--paper-soft); text-align: left; cursor: pointer; }
+    .fact-item.is-cited { border-left-color: var(--olive); }
+    .fact-item.is-focus { border-color: var(--walnut); border-left-color: var(--terracotta); background: #fffdf8; }
+    .fact-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; color: var(--brass-dark); margin-bottom: 2px; }
+    .fact-val { font-size: 12px; font-weight: 500; }
+    .fact-src { font-size: 10px; color: var(--ink-3); margin-top: 2px; }
+    .editor-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 18px; border-bottom: 1px solid var(--line); }
+    .view-tabs { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 2px; overflow: hidden; }
+    .view-tab { height: 28px; padding: 0 12px; border: 0; background: transparent; font-size: 12px; color: var(--ink-2); cursor: pointer; }
+    .view-tab + .view-tab { border-left: 1px solid var(--line-strong); }
+    .view-tab.is-active { background: var(--walnut); color: var(--paper-soft); }
+    .tool-actions, .foot-actions { display: flex; align-items: center; gap: 7px; }
+    .btn { height: 28px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 2px; background: var(--paper-soft); font-size: 12px; cursor: pointer; }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn.is-solid { background: var(--walnut); border-color: var(--walnut); color: var(--paper-soft); }
+    .btn.is-brass { background: var(--brass); border-color: var(--brass-dark); color: var(--walnut-deep); font-weight: 600; }
+    .sheet-stage { flex: 1; overflow-y: auto; padding: 20px 26px; display: flex; flex-direction: column; align-items: center; }
+    .manuscript { width: min(680px, 100%); flex: 1; display: flex; flex-direction: column; background: #fcf9f2; border: 1px solid var(--line-strong); padding: 26px 30px; min-height: 360px; }
+    .ms-kicker { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; color: var(--ink-3); padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+    .ms-textarea { flex: 1; width: 100%; min-height: 260px; border: 0; outline: 0; resize: none; background: transparent; font-family: var(--serif); font-size: 17px; line-height: 1.85; }
+    .proof-view, .diff-view { font-family: var(--serif); font-size: 17px; line-height: 1.9; white-space: pre-wrap; }
+    .fact-mark { background: var(--olive-soft); border-bottom: 1.5px solid var(--olive); padding: 1px 2px; cursor: pointer; }
+    .fact-badge { display: inline-block; margin-left: 3px; padding: 0 4px; font-family: var(--mono); font-size: 10px; vertical-align: super; background: var(--walnut); color: var(--paper-soft); }
+    .risk-mark { background: var(--terracotta-soft); border-bottom: 2px solid var(--terracotta); color: var(--terracotta); padding: 1px 2px; }
+    .diff-ins { background: var(--olive-soft); color: #2f3b22; text-decoration: none; }
+    .diff-del { background: var(--terracotta-soft); color: var(--terracotta); text-decoration: line-through; }
+    .diff-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 12px; }
+    .diff-bar select { height: 26px; padding: 0 8px; border: 1px solid var(--line-strong); background: var(--paper-soft); font-family: var(--mono); font-size: 11px; }
+    .audit-box { padding: 12px; border: 1px solid var(--line-strong); background: var(--paper-soft); }
+    .audit-box.is-warn { border-color: var(--terracotta); background: #fdf5f1; }
+    .audit-box.is-ok { border-color: var(--olive); }
+    .audit-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; margin-bottom: 6px; color: var(--ink-3); }
+    .audit-box.is-warn .audit-head { color: var(--terracotta); }
+    .audit-box.is-ok .audit-head { color: var(--olive); }
+    .audit-msg { font-size: 12px; line-height: 1.55; margin: 0; }
+    .coverage-bar { height: 3px; background: var(--line); margin-top: 8px; }
+    .coverage-fill { height: 100%; background: var(--olive); }
+    .detail-card { padding: 11px 12px; border: 1px solid var(--line); background: var(--paper-soft); font-size: 12px; line-height: 1.5; }
+    .detail-card h4 { margin: 0 0 4px; font-size: 12px; color: var(--walnut-deep); }
+    .detail-card p { margin: 0; color: var(--ink-2); }
+    .ver-row { display: flex; justify-content: space-between; padding: 6px 9px; border: 1px solid var(--line); background: var(--paper-soft); font-family: var(--mono); font-size: 11px; cursor: pointer; }
+    .ver-row.is-current { border-color: var(--walnut); background: #fffdf8; }
+    .footer-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 20px; background: var(--walnut-deep); color: var(--paper-soft); }
+    .approve-lbl { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; cursor: pointer; }
+    .btn-dark-ghost { height: 28px; padding: 0 10px; border: 1px solid rgba(212, 176, 115, 0.35); border-radius: 2px; background: transparent; color: var(--paper); font-size: 12px; cursor: pointer; }
+    @media (max-width: 980px) { .desk-app { height: auto; overflow: auto; } .columns { grid-template-columns: 1fr; } .col + .col { border-left: 0; border-top: 1px solid var(--line); } }
+  </style>
+</head>
+<body>
+  <div class="desk-app">
+    <header class="masthead">
+      <div class="mast-left">
+        <span class="mast-kicker">COMMERCE / COPY DESK</span>
+        <h1 class="mast-title">CommerceCopyFlow</h1>
+      </div>
+      <div class="mast-right">
+        <div class="lang-seg"><a href="./" id="zh">中文</a><a href="en.html" aria-current="true" id="en">EN</a></div>
+        <a href="https://github.com/rizetngan/commerce-copyflow" target="_blank" rel="noopener" class="repo-link">GitHub ↗</a>
+      </div>
+    </header>
+    <main class="columns">
+      <aside class="col"><div class="col-head"><span class="col-title">Product Profile</span><span class="col-code">01 / SOURCE</span></div><div class="col-body"><div class="sku-switch" id="skuSwitch"><button type="button" class="sku-btn is-active" data-sku="tumbler">Travel Tumbler</button><button type="button" class="sku-btn" data-sku="organizer">Desk Organizer</button></div><div class="sku-meta" id="skuMeta"></div><div><label class="field-lbl" for="audInput">Audience</label><input id="audInput" class="ctrl-input" value="Daily Commuters"></div><div><span class="field-lbl">Angles</span><div class="angle-list" id="angleList"></div></div><div><span class="field-lbl">Verified Facts</span><div class="fact-list" id="factList"></div></div></div></aside>
+      <section class="col"><div class="editor-toolbar"><div class="view-tabs" id="viewTabs"><button type="button" class="view-tab is-active" data-view="write">Write</button><button type="button" class="view-tab" data-view="proof">Evidence Proof</button><button type="button" class="view-tab" data-view="diff">Version Diff</button></div><div class="tool-actions"><button type="button" id="btnInjectBad" class="btn">Test Policy Gate</button><button type="button" id="btnSaveVer" class="btn is-solid">Save Snapshot</button></div></div><div class="sheet-stage"><article class="manuscript"><div class="ms-kicker tnum"><span id="msHeaderLeft">DRAFT 01</span><span id="msCharCount">0 chars</span></div><div id="editorSurface" style="flex:1;display:flex;flex-direction:column;"></div></article></div></section>
+      <aside class="col"><div class="col-head"><span class="col-title">Audit &amp; Gate</span><span class="col-code">03 / EVIDENCE</span></div><div class="col-body"><div id="ruleBox" class="audit-box is-ok"></div><div id="coverageBox" class="audit-box"></div><div id="factInspector" class="detail-card"></div><div><span class="field-lbl">Saved Snapshots</span><div class="ver-list" id="verList"></div></div></div></aside>
+    </main>
+    <footer class="footer-bar"><label class="approve-lbl"><input type="checkbox" id="approveCheck"><span>I have verified every product fact and claim boundary.</span></label><div class="foot-actions"><button type="button" id="btnReset" class="btn-dark-ghost">Reset</button><button type="button" id="btnExportMd" class="btn is-brass" disabled>Export Markdown</button></div></footer>
+  </div>
+  <script>
+    const SKUS = {
+      tumbler: {
+        name: 'Travel Tumbler · DEMO-CUP-01',
+        pos: 'Stainless steel commuter cup for daily carry (synthetic demo profile).',
+        defaultAudience: 'Daily Commuters',
+        facts: [
+          { id: 'F1', key: 'Capacity', val: '500 mL capacity', match: '500 mL', source: 'Synthetic spec · 2026-11', limit: 'State nominal capacity only.' },
+          { id: 'F2', key: 'Body', val: 'Stainless steel body', match: 'stainless steel', source: 'Synthetic spec · 2026-11', limit: 'Do not invent grade claims.' },
+          { id: 'F3', key: 'Lid', val: 'Screw-on lid', match: 'screw-on lid', source: 'Synthetic spec · 2026-11', limit: 'Never claim 100% zero leaks.' },
+        ],
+        angles: [
+          { title: 'Morning Commute', body: aud => `[${aud} · Spoken Script]\nA good daily tumbler should feel effortless on a crowded commute.\nThis sample cup pairs a stainless steel body with a 500 mL capacity and a simple screw-on lid.\nCheck whether these details fit your morning carry.` },
+          { title: 'Plain Spec Note', body: aud => `[${aud} · Product Brief]\nThree verifiable details first: a stainless steel body, 500 mL capacity, and a screw-on lid.\nBuilt for everyday office desks and transit without exaggerated promises.` },
+        ],
+      },
+      organizer: {
+        name: 'Modular Desk Organizer · DEMO-ORG-01',
+        pos: 'Three open compartments for compact desk stationery (synthetic demo profile).',
+        defaultAudience: 'Home-Office Users',
+        facts: [
+          { id: 'F1', key: 'Layout', val: 'Three open compartments', match: 'three open compartments', source: 'product-profile.md', limit: 'Capacity not quantified.' },
+          { id: 'F2', key: 'Base', val: 'Non-slip pads', match: 'non-slip pads', source: 'product-profile.md', limit: 'No lab grip rating.' },
+        ],
+        angles: [
+          { title: 'Compact Desk', body: aud => `[${aud} · Desk Note]\nKeep frequently used pens and clips separated inside three open compartments, seated on non-slip pads.\nDesigned for quick open-top access without clutter.` },
+        ],
+      },
+    };
+    const BANNED = ['strongest', 'number one', '100%', 'forever', 'zero leaks', '24-hour insulation', 'increases productivity'];
+    const state = { skuKey: 'tumbler', audience: 'Daily Commuters', angleIdx: 0, view: 'write', draft: '', versions: [], diffBaseIdx: 0, focusedFactId: 'F1', approved: false };
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const getSku = () => SKUS[state.skuKey];
+    const findBanned = t => BANNED.filter(b => t.toLowerCase().includes(b));
+    const citedFacts = t => getSku().facts.filter(f => t.toLowerCase().includes(f.match.toLowerCase()));
 
-$("#repo").href="https://github.com/rizetngan/commerce-copyflow";
-const steps=["Brief & knowledge","Creative direction","Draft & revise","Review & deliver","Capture learning"];let unlocked=0,audience="Commuters",format="Video voiceover",angle=0,draft="",versions=[],approved=false,method="";const angles=[["Commute scenario","Start with carrying a drink"],["Customer pain point","Start with forgetting a bottle"],["Product detail","Show the lid and capacity"],["Daily habit","Start with hydration routines"],["Use-case comparison","Compare daily settings"]];const facts=["Capacity: 500 mL","Body: stainless steel","Lid: screw top"];let step=0;const go=n=>{step=n;render();};function menu(){ $("#steps").innerHTML=steps.map((t,i)=>'<button '+(i===step?'class="active" aria-current="step"':'')+' '+(i>unlocked?'disabled':'')+' data-step="'+i+'"><span class="num">'+(i<step?'✓':'0'+(i+1))+'</span>'+t+'</button>').join("")+'<div class="progress-track"><i style="width:'+((step+1)/steps.length*100)+'%"></i></div><button class="reset" id="reset">Restart</button>';$("#reset").onclick=()=>{if(confirm("Clear this session and restart?"))location.reload()};$("#steps").querySelectorAll("button[data-step]").forEach(b=>b.onclick=()=>go(+b.dataset.step));}function forward(){unlocked=Math.max(unlocked,step+1);go(step+1)}function actions(next="Continue"){return '<div class="actions">'+(step?'<button id="prev">Back</button>':'<span></span>')+(step<steps.length-1?'<button class="primary" id="next">'+next+' →</button>':'')+'</div>'}function wire(check){if($("#prev"))$("#prev").onclick=()=>go(step-1);if($("#next"))$("#next").onclick=()=>{if(!check||check())forward()}}
-function make(){return "【"+audience+" · "+format+"】\n"+["Take your favorite drink on your daily commute.","Do you only remember your bottle once you get to work?","Choose a bottle based on the details you need.","Make time for a drink in your daily routine.","Work or a walk: choose a bottle that suits your routine."][angle]+"\nThis sample bottle has a stainless steel body, 500 mL capacity, and a screw-top lid.\nSee whether it fits your daily routine."}function invalidate(){approved=false;unlocked=Math.min(unlocked,step);menu()}function issues(){return ["最强","第一","100%","永久","治愈","零泄漏","24小时保温","strongest","number one","forever","cure","zero leaks","24-hour insulation"].filter(x=>draft.toLowerCase().includes(x.toLowerCase()))}
-function render(){menu();const s=$("#screen");if(step===0){s.innerHTML='<span class="pill">Sample product · No live AI</span><h2 style="margin-top:12px">Production brief</h2><div class="product-card"><div class="product-art"><svg viewBox="0 0 96 110" width="70" height="90" aria-hidden="true"><defs><linearGradient id="b" x2="1" y2="0"><stop stop-color="#9cae99"/><stop offset=".4" stop-color="#e3ebe0"/><stop offset="1" stop-color="#82957e"/></linearGradient></defs><ellipse cx="48" cy="103" rx="27" ry="4" fill="#738d7650"/><rect x="26" y="23" width="44" height="77" rx="12" fill="url(#b)"/><rect x="30" y="12" width="36" height="16" rx="5" fill="#395345"/><path d="M38 12V5h20v7" fill="none" stroke="#395345" stroke-width="4"/><path d="M34 39v39" stroke="#fff" opacity=".5" stroke-width="2"/></svg></div><div><small>Sample product</small><h3>Commuter bottle</h3><div class="fact-grid">'+facts.map(f=>'<div>'+f+'</div>').join("")+'</div></div></div><div class="field"><label for="aud">Audience</label><input id="aud" value="'+esc(audience)+'"></div><div class="field"><label for="fmt">Copy format</label><select id="fmt"><option>Video voiceover</option><option>Video overlay</option><option>Product description</option></select></div>'+actions("Choose direction");$("#fmt").value=format;$("#aud").oninput=e=>{audience=e.target.value;invalidate()};$("#fmt").onchange=e=>{format=e.target.value;invalidate()};wire(()=>!!audience.trim())}
-if(step===1){s.innerHTML='<h2>Choose a creative direction</h2><div class="cards">'+angles.map((a,i)=>'<button class="choice '+(i===angle?'on':'')+'" data-angle="'+i+'"><h3>'+a[0]+'</h3><small>'+a[1]+'</small></button>').join("")+'</div>'+actions("Generate sample draft");s.querySelectorAll("[data-angle]").forEach(b=>b.onclick=()=>{angle=+b.dataset.angle;invalidate();render()});wire(()=>{draft=make();versions=[draft];approved=false;return true})}
-if(step===2){s.innerHTML='<div class="row spread"><h2>Draft workspace</h2><span class="pill">Version '+versions.length+'</span></div><div class="field"><label for="draft">Editable copy</label><textarea id="draft" style="min-height:230px">'+esc(draft)+'</textarea></div><div class="version-row"><select id="version-picker" aria-label="Saved versions">'+versions.map((_,i)=>'<option value="'+i+'">Version '+(i+1)+'</option>').join("")+'</select><button id="restore">Load selected version</button></div><div class="row" style="margin-top:10px"><button id="version">Save version</button><small id="save-state">'+(versions.at(-1)===draft?'Saved':'Unsaved draft')+'</small></div><div class="note">Product facts: '+facts.join(" · ")+'</div>'+actions("Review draft");$("#version-picker").value=String(versions.length-1);$("#draft").oninput=e=>{draft=e.target.value;invalidate();$("#save-state").textContent=versions.at(-1)===draft?"Saved":"Unsaved draft"};$("#version").onclick=()=>{if(versions.at(-1)!==draft)versions.push(draft);render()};$("#restore").onclick=()=>{draft=versions[+$("#version-picker").value]||make();invalidate();render()};wire(()=>{if(!draft.trim())return false;if(versions.at(-1)!==draft)versions.push(draft);return true})}
-if(step===3){let bad=issues();s.innerHTML='<h2>Quality review</h2><div class="paper" style="white-space:pre-wrap">'+esc(draft)+'</div><div class="note '+(bad.length?"warn":"")+'">'+(bad.length?'Flagged terms: '+esc(bad.join("、"))+'. Revise the draft before approval.':'No sample terms flagged. Verify facts, rights, and compliance manually.')+'</div><label class="row"><input style="width:auto" type="checkbox" id="approve" '+(approved?"checked":"")+' '+(bad.length?"disabled":"")+'> I verified the copy and product facts and approve delivery</label><div class="actions"><button id="prev">Revise</button><button class="primary" id="save" '+(!approved||bad.length?"disabled":"")+'>Download Markdown</button><button id="next" '+(!approved||bad.length?"disabled":"")+'>Capture learning →</button></div>';$("#approve").onchange=e=>{approved=e.target.checked;if(!approved)unlocked=Math.min(unlocked,3);render()};$("#save").onclick=()=>{if(approved&&!issues().length)download("approved-copy.md",draft)};wire(()=>approved&&!issues().length)}
-if(step===4){s.innerHTML='<h2>Turn experience into a reusable method</h2><div class="field"><label for="method">Reusable method</label><textarea id="method" placeholder="For example, start with a concrete scenario and connect it to verified facts">'+esc(method)+'</textarea></div><div class="note">Saved '+versions.length+' versions. Include an example and scope before sharing a team method.</div><div class="actions"><button id="prev">Back</button><button class="primary" id="save">Download method proposal</button></div>';$("#method").oninput=e=>method=e.target.value;$("#save").onclick=()=>download("method-proposal.md","# Method proposal\n\n"+method+"\n\n## Example copy\n"+draft);wire()}}
-const localDefault=(v,a,b,current)=>v===a||v===b?current:v;const stateKey="rizet-demo-commerce-copyflow-lang";try{const st=JSON.parse(sessionStorage.getItem(stateKey)||"null");sessionStorage.removeItem(stateKey);if(st){step=st.step;unlocked=st.unlocked;audience=localDefault(st.audience,"通勤上班族","Commuters",audience);format=["Video voiceover","Video overlay","Product description"][st.formatIndex]||format;angle=st.angle;draft=st.draft;versions=st.versions;approved=st.approved;method=st.method;}}catch{};for(const id of ["zh","en"]){$("#"+id).onclick=e=>{if($("#"+id).getAttribute("aria-current")==="true"){e.preventDefault();return}try{sessionStorage.setItem(stateKey,JSON.stringify(({step,unlocked,audience,formatIndex:["Video voiceover","Video overlay","Product description"].indexOf(format),angle,draft,versions,approved,method})))}catch{}}}
-render();
-</script></body></html>
+    function initSku(key) {
+      state.skuKey = key;
+      const sku = getSku();
+      state.audience = sku.defaultAudience;
+      state.angleIdx = 0;
+      state.draft = sku.angles[0].body(state.audience);
+      state.versions = [{ label: 'v1 · Initial', text: state.draft }];
+      state.diffBaseIdx = 0;
+      state.focusedFactId = sku.facts[0].id;
+      state.approved = false;
+      document.getElementById('audInput').value = state.audience;
+      renderAll();
+    }
+    function renderAll() {
+      const sku = getSku();
+      document.querySelectorAll('#skuSwitch .sku-btn').forEach(b => b.classList.toggle('is-active', b.dataset.sku === state.skuKey));
+      document.getElementById('skuMeta').innerHTML = `<h3 class="sku-name">${esc(sku.name)}</h3><p class="sku-pos">${esc(sku.pos)}</p>`;
+      document.getElementById('angleList').innerHTML = sku.angles.map((a, i) => `<button type="button" class="angle-btn${i === state.angleIdx ? ' is-active' : ''}" data-angle="${i}"><span>${esc(a.title)}</span></button>`).join('');
+      const cited = new Set(citedFacts(state.draft).map(f => f.id));
+      document.getElementById('factList').innerHTML = sku.facts.map(f => `<button type="button" class="fact-item${cited.has(f.id) ? ' is-cited' : ''}${state.focusedFactId === f.id ? ' is-focus' : ''}" data-fact="${f.id}"><div class="fact-head"><span>[${f.id}] ${esc(f.key)}</span><span>${cited.has(f.id) ? 'CITED' : 'OPEN'}</span></div><div class="fact-val">${esc(f.val)}</div><div class="fact-src">${esc(f.source)}</div></button>`).join('');
+
+      document.querySelectorAll('#viewTabs .view-tab').forEach(b => b.classList.toggle('is-active', b.dataset.view === state.view));
+      document.getElementById('msHeaderLeft').textContent = `DRAFT 0${state.versions.length} · ${state.approved ? 'APPROVED' : 'WORKING'}`;
+      document.getElementById('msCharCount').textContent = `${state.draft.length} chars`;
+      const surf = document.getElementById('editorSurface');
+      if (state.view === 'write') {
+        surf.innerHTML = `<textarea id="draftArea" class="ms-textarea">${esc(state.draft)}</textarea>`;
+        document.getElementById('draftArea').addEventListener('input', e => { state.draft = e.target.value; state.approved = false; renderAll(); });
+      } else if (state.view === 'proof') {
+        let html = esc(state.draft);
+        for (const f of sku.facts) html = html.replace(new RegExp(esc(f.match), 'gi'), m => `<span class="fact-mark" data-fact="${f.id}">${m}<span class="fact-badge">${f.id}</span></span>`);
+        for (const b of findBanned(state.draft)) html = html.replace(new RegExp(esc(b), 'gi'), m => `<span class="risk-mark">${m}</span>`);
+        surf.innerHTML = `<div class="proof-view">${html}</div>`;
+      } else {
+        const base = state.versions[state.diffBaseIdx] || state.versions[0];
+        surf.innerHTML = `<div class="diff-bar"><span>Base:</span><select id="diffPicker">${state.versions.map((v, i) => `<option value="${i}" ${i === state.diffBaseIdx ? 'selected' : ''}>${esc(v.label)}</option>`).join('')}</select></div><div class="diff-view"><del class="diff-del">${esc(base.text)}</del>\n\n<ins class="diff-ins">${esc(state.draft)}</ins></div>`;
+        document.getElementById('diffPicker').addEventListener('change', e => { state.diffBaseIdx = Number(e.target.value); renderAll(); });
+      }
+
+      const bad = findBanned(state.draft);
+      const rb = document.getElementById('ruleBox');
+      rb.className = `audit-box ${bad.length ? 'is-warn' : 'is-ok'}`;
+      rb.innerHTML = `<div class="audit-head"><span>COMPLIANCE GATE</span><span>${bad.length ? 'BLOCKED' : 'CLEAR'}</span></div><p class="audit-msg">${bad.length ? 'Blocked phrases: ' + esc(bad.join(', ')) : 'No banned superlatives detected.'}</p>`;
+
+      const cList = citedFacts(state.draft);
+      const pct = Math.round((cList.length / sku.facts.length) * 100);
+      document.getElementById('coverageBox').innerHTML = `<div class="audit-head"><span>FACT COVERAGE</span><span class="tnum">${cList.length}/${sku.facts.length} (${pct}%)</span></div><div class="coverage-bar"><div class="coverage-fill" style="width:${pct}%"></div></div>`;
+      const f = sku.facts.find(x => x.id === state.focusedFactId) || sku.facts[0];
+      document.getElementById('factInspector').innerHTML = `<h4>[${f.id}] ${esc(f.val)}</h4><p>${esc(f.limit)}</p>`;
+      document.getElementById('verList').innerHTML = state.versions.map((v, i) => `<button type="button" class="ver-row${v.text === state.draft ? ' is-current' : ''}" data-ver="${i}"><span>${esc(v.label)}</span></button>`).join('');
+
+      const chk = document.getElementById('approveCheck');
+      chk.disabled = bad.length > 0 || !state.draft.trim();
+      if (chk.disabled) state.approved = false;
+      chk.checked = state.approved;
+      document.getElementById('btnExportMd').disabled = !state.approved || bad.length > 0;
+    }
+
+    document.getElementById('skuSwitch').addEventListener('click', e => { const b = e.target.closest('[data-sku]'); if (b) initSku(b.dataset.sku); });
+    document.getElementById('audInput').addEventListener('input', e => { state.audience = e.target.value; });
+    document.getElementById('angleList').addEventListener('click', e => { const b = e.target.closest('[data-angle]'); if (!b) return; state.angleIdx = Number(b.dataset.angle); state.draft = getSku().angles[state.angleIdx].body(state.audience || getSku().defaultAudience); state.versions.push({ label: `v${state.versions.length + 1}`, text: state.draft }); state.approved = false; renderAll(); });
+    document.getElementById('factList').addEventListener('click', e => { const b = e.target.closest('[data-fact]'); if (!b) return; state.focusedFactId = b.dataset.fact; renderAll(); });
+    document.getElementById('viewTabs').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (!b) return; state.view = b.dataset.view; renderAll(); });
+    document.getElementById('btnInjectBad').addEventListener('click', () => { state.draft += '\n100% zero leaks and strongest 24-hour insulation.'; state.view = 'proof'; state.approved = false; renderAll(); });
+    document.getElementById('btnSaveVer').addEventListener('click', () => { state.versions.push({ label: `v${state.versions.length + 1} · Edit`, text: state.draft }); renderAll(); });
+    document.getElementById('verList').addEventListener('click', e => { const b = e.target.closest('[data-ver]'); if (b) { state.draft = state.versions[Number(b.dataset.ver)].text; state.approved = false; renderAll(); } });
+    document.getElementById('approveCheck').addEventListener('change', e => { state.approved = e.target.checked; renderAll(); });
+    document.getElementById('btnReset').addEventListener('click', () => initSku(state.skuKey));
+    document.getElementById('btnExportMd').addEventListener('click', () => { const a = document.createElement('a'); a.download = `copyflow-${state.skuKey}.md`; a.href = URL.createObjectURL(new Blob([state.draft], { type: 'text/markdown' })); a.click(); });
+    window.addEventListener('keydown', e => { if (e.key === 'Escape' && window.parent !== window) window.parent.postMessage({ type: 'rizet-demo-close' }, '*'); });
+    initSku('tumbler');
+  </script>
+</body>
+</html>
