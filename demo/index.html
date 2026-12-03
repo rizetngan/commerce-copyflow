@@ -1,16 +1,750 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>CommerceCopyFlow · Interactive Demo</title><style>
-:root{--ink:#202a29;--muted:#64736e;--line:#dce2da;--paper:#f5f6f1;--accent:#316450;--white:#fff;--radius:16px}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button,a,input,textarea,select{outline-offset:4px}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:10px 15px;background:var(--white);color:var(--ink);transition:background .18s,transform .18s}button:hover:not(:disabled){background:#e9eee8;transform:translateY(-1px)}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:var(--accent);color:white;border-color:var(--accent)}.primary:hover:not(:disabled){background:var(--ink)}a{color:var(--accent)}header{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:22px 26px;border-bottom:1px solid var(--line);gap:14px}.brand{font-weight:750;letter-spacing:-.03em}.tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}main{max-width:1180px;padding:42px 26px 70px;margin:auto}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,52px);line-height:1.13;letter-spacing:-.055em;font-weight:680}h2{font-size:25px;letter-spacing:-.035em;line-height:1.25}h3{font-size:16px}p{margin-top:9px}.muted,small{color:var(--muted)}.hero{margin-bottom:30px}.hero p{max-width:700px}.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px;align-items:start}.panel{border:1px solid var(--line);border-radius:var(--radius);padding:25px;background:var(--white)}.steps{display:grid;gap:8px}.steps button{text-align:left;background:transparent;border-color:transparent;padding:13px;display:flex;gap:12px;align-items:center}.steps button.active{background:var(--white);border-color:var(--line);font-weight:650}.steps .num{font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums}.field{display:grid;gap:7px;margin:18px 0}.field label{font-weight:650;font-size:13px}input,textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:#fbfcfa}textarea{min-height:115px;resize:vertical}.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.spread{justify-content:space-between}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}.choice{display:block;text-align:left;min-height:85px}.choice.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:#f7faf6}.rule{height:1px;background:var(--line);margin:22px 0}.actions{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}.paper{background:#faf7ef;border:1px solid #e9e0ce;border-radius:10px;padding:24px;margin:18px 0;color:#433d31}.paper p{font-family:Georgia,"Songti SC",serif;font-size:18px;line-height:1.95}.pill{font-size:12px;display:inline-block;padding:4px 9px;border-radius:20px;background:#edf2eb;color:var(--accent)}.note{border-left:3px solid var(--accent);padding:8px 13px;background:#f6f8f4;margin:12px 0}.warn{color:#9d432b}.kpi{font-size:32px;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:12px 8px}th{font-size:12px;color:var(--muted)}.bar{height:7px;border-radius:5px;background:var(--accent)}.stage{animation:appear .25s ease both}@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}@media(max-width:720px){main{padding:27px 15px 45px}header{padding:14px 15px}.layout{grid-template-columns:1fr}.steps{display:flex;overflow:auto;gap:3px}.steps button{white-space:nowrap;padding:9px}.panel{padding:18px}.cards{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}} header{padding:18px 26px;max-width:none;position:relative;background:var(--paper);border-bottom:1px solid var(--line)}header>div:first-child{display:flex;align-items:center;gap:12px}.brand{font-size:16px}.brand-mark{width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:750}.header-actions{display:flex;align-items:center;gap:14px}.header-actions a{font-size:13px;text-decoration:none;color:var(--muted)}.header-actions a:hover{color:var(--accent)}.hero{margin-bottom:25px}.hero .tag{display:block;margin-bottom:9px;letter-spacing:.15em;font-size:10px;font-weight:650}.layout{grid-template-columns:215px minmax(0,1fr);gap:26px}#screen{min-height:420px;padding:30px}.steps{position:sticky;top:16px}.steps button{min-height:48px}.steps button:disabled{opacity:.56}.steps button.active .num{font-weight:700}.progress-track{height:3px;background:var(--line);border-radius:4px;margin:9px 12px 14px;overflow:hidden}.progress-track i{display:block;height:100%;background:var(--accent);transition:width .25s ease}.stage{animation:none}#screen>*{animation:appear .24s ease both}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.actions{border-top:1px solid var(--line);padding-top:20px;margin-top:28px}.note{border-radius:0 7px 7px 0}.field label,label{font-size:13px;font-weight:600}.kpi{overflow-wrap:anywhere}.reset{font-size:12px;color:var(--muted);border:0;background:transparent;padding:7px 12px}.reset:hover{color:var(--ink)}@media(max-width:720px){header{padding:12px 14px}.header-actions{gap:9px}.header-actions #repo{font-size:11px}.brand{font-size:13px}.brand-mark{width:30px;height:30px}.layout{grid-template-columns:1fr;gap:12px}.steps{position:static;display:flex;overflow:auto}.steps button{min-height:38px;gap:6px}.progress-track{display:none}#screen{padding:18px;min-height:0}.hero{margin-bottom:14px}.hero .tag{font-size:10px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}body{--paper:#edf1ec;--white:#fff;--ink:#1f352b;--muted:#64796b;--line:#d6dfd6;--accent:#2d6b51}.steps button.active{background:#dfebe1;border-color:#c6dbcd}.choice{position:relative;padding:18px 16px;min-height:112px}.choice.on:after{content:"✓";position:absolute;right:12px;top:10px;color:var(--accent);font-weight:800}.choice h3{padding-right:16px}.paper{background:#f5f7f3;border-color:#dde6da;line-height:1.8}.field textarea{font-size:16px;line-height:1.9}.product-card{display:grid;grid-template-columns:104px 1fr;gap:20px;align-items:center;background:#f1f5ef;border:1px solid var(--line);border-radius:14px;padding:18px;margin:22px 0}.product-art{height:106px;display:grid;place-items:center;background:#dfe8dd;border-radius:10px}.fact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.fact-grid div{font-size:13px;padding:9px;border-top:1px solid #cbd9cd}.version-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.version-row select{max-width:360px}@media(max-width:620px){.product-card{grid-template-columns:70px 1fr;padding:12px;gap:12px}.product-art{height:80px}.fact-grid{grid-template-columns:1fr;gap:0}}.lang-switch{display:flex;align-items:center;gap:4px;padding:3px;border:1px solid var(--line);border-radius:7px}.lang-switch a{padding:3px 7px;border-radius:4px;font-size:12px}.lang-switch a[aria-current=true]{background:var(--accent);color:#fff}@media(max-width:440px){header>div:first-child{gap:7px}.brand{max-width:135px;line-height:1.25}.header-actions{gap:7px}.brand-mark{display:none}.lang-switch a{padding:3px 6px}}</style></head><body><header><div><span class="brand-mark" aria-hidden="true">CF</span><div><div class="brand">CommerceCopyFlow</div><div class="tag">Rizet Ngan</div></div></div><div class="header-actions"><div class="lang-switch" aria-label="Language"><a href="./" aria-current="true" id="zh">中文</a><a href="en.html" id="en">EN</a></div><a href="../" id="repo">GitHub ↗</a></div></header><main><div class="hero"><span class="tag">INTERACTIVE DEMO</span><h1>让每一条文案都有依据。</h1></div><div class="layout"><nav class="steps" id="steps" aria-label="演示步骤"></nav><section class="panel stage" id="screen" aria-live="polite"></section></div></main><script>
-const $=s=>document.querySelector(s),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])),download=(name,data,type="text/plain")=>{const a=document.createElement("a"),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <title>CommerceCopyFlow · Editorial Copy Desk</title>
+  <style>
+    :root {
+      --paper: #f3ede2;
+      --paper-soft: #faf6ee;
+      --paper-deep: #e8dfd0;
+      --ink: #221d18;
+      --ink-2: #5b5146;
+      --ink-3: #8c7f6f;
+      --walnut: #3b261a;
+      --walnut-deep: #24160e;
+      --brass: #b89154;
+      --brass-dark: #846433;
+      --terracotta: #a44d34;
+      --terracotta-soft: rgba(164, 77, 52, 0.12);
+      --olive: #566445;
+      --olive-soft: rgba(86, 100, 69, 0.13);
+      --line: rgba(59, 38, 26, 0.14);
+      --line-strong: rgba(59, 38, 26, 0.28);
+      --serif: Georgia, "Songti SC", "STSong", "Noto Serif SC", serif;
+      --sans: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-$("#repo").href="https://github.com/rizetngan/commerce-copyflow";
-const steps=["任务与知识","创意方向","文案迭代","审核交付","经验沉淀"];let unlocked=0,audience="通勤上班族",format="短视频口播",angle=0,draft="",versions=[],approved=false,method="";const angles=[["通勤场景","从早高峰的携带需求切入"],["具体痛点","从忘带水杯的习惯切入"],["产品细节","展示杯盖与容量"],["日常习惯","从每日饮水安排切入"],["使用对比","对比不同使用场景"]];const facts=["容量：500 mL","材质：不锈钢杯身","结构：旋拧杯盖"];let step=0;const go=n=>{step=n;render();};function menu(){ $("#steps").innerHTML=steps.map((t,i)=>'<button '+(i===step?'class="active" aria-current="step"':'')+' '+(i>unlocked?'disabled':'')+' data-step="'+i+'"><span class="num">'+(i<step?'✓':'0'+(i+1))+'</span>'+t+'</button>').join("")+'<div class="progress-track"><i style="width:'+((step+1)/steps.length*100)+'%"></i></div><button class="reset" id="reset">重新开始</button>';$("#reset").onclick=()=>{if(confirm("清空当前演示并重新开始？"))location.reload()};$("#steps").querySelectorAll("button[data-step]").forEach(b=>b.onclick=()=>go(+b.dataset.step));}function forward(){unlocked=Math.max(unlocked,step+1);go(step+1)}function actions(next="继续"){return '<div class="actions">'+(step?'<button id="prev">上一步</button>':'<span></span>')+(step<steps.length-1?'<button class="primary" id="next">'+next+' →</button>':'')+'</div>'}function wire(check){if($("#prev"))$("#prev").onclick=()=>go(step-1);if($("#next"))$("#next").onclick=()=>{if(!check||check())forward()}}
-function make(){return "【"+audience+" · "+format+"】\n"+["每天通勤，带上一杯自己喜欢的饮品。","总是到了公司才想起没带水杯？","选杯子时，先看自己真正需要的细节。","把喝水安排进每天的日程。","上班、散步，不同场景都需要合适的水杯。"][angle]+"\n这款示例水杯采用不锈钢杯身，500 mL 容量，旋拧杯盖。\n看看它是否适合你的日常使用习惯。"}function invalidate(){approved=false;unlocked=Math.min(unlocked,step);menu()}function issues(){return ["最强","第一","100%","永久","治愈","零泄漏","24小时保温","strongest","number one","forever","cure","zero leaks","24-hour insulation"].filter(x=>draft.toLowerCase().includes(x.toLowerCase()))}
-function render(){menu();const s=$("#screen");if(step===0){s.innerHTML='<span class="pill">模拟商品 · 非实时模型调用</span><h2 style="margin-top:12px">生产任务</h2><div class="product-card"><div class="product-art"><svg viewBox="0 0 96 110" width="70" height="90" aria-hidden="true"><defs><linearGradient id="b" x2="1" y2="0"><stop stop-color="#9cae99"/><stop offset=".4" stop-color="#e3ebe0"/><stop offset="1" stop-color="#82957e"/></linearGradient></defs><ellipse cx="48" cy="103" rx="27" ry="4" fill="#738d7650"/><rect x="26" y="23" width="44" height="77" rx="12" fill="url(#b)"/><rect x="30" y="12" width="36" height="16" rx="5" fill="#395345"/><path d="M38 12V5h20v7" fill="none" stroke="#395345" stroke-width="4"/><path d="M34 39v39" stroke="#fff" opacity=".5" stroke-width="2"/></svg></div><div><small>样例商品</small><h3>通勤随行杯</h3><div class="fact-grid">'+facts.map(f=>'<div>'+f+'</div>').join("")+'</div></div></div><div class="field"><label for="aud">目标人群</label><input id="aud" value="'+esc(audience)+'"></div><div class="field"><label for="fmt">文案类型</label><select id="fmt"><option>短视频口播</option><option>短视频贴片</option><option>商品介绍</option></select></div>'+actions("选择创意");$("#fmt").value=format;$("#aud").oninput=e=>{audience=e.target.value;invalidate()};$("#fmt").onchange=e=>{format=e.target.value;invalidate()};wire(()=>!!audience.trim())}
-if(step===1){s.innerHTML='<h2>选择创意方向</h2><div class="cards">'+angles.map((a,i)=>'<button class="choice '+(i===angle?'on':'')+'" data-angle="'+i+'"><h3>'+a[0]+'</h3><small>'+a[1]+'</small></button>').join("")+'</div>'+actions("生成示例文案");s.querySelectorAll("[data-angle]").forEach(b=>b.onclick=()=>{angle=+b.dataset.angle;invalidate();render()});wire(()=>{draft=make();versions=[draft];approved=false;return true})}
-if(step===2){s.innerHTML='<div class="row spread"><h2>文案工作区</h2><span class="pill">版本 '+versions.length+'</span></div><div class="field"><label for="draft">可编辑文案</label><textarea id="draft" style="min-height:230px">'+esc(draft)+'</textarea></div><div class="version-row"><select id="version-picker" aria-label="已保存版本">'+versions.map((_,i)=>'<option value="'+i+'">版本 '+(i+1)+'</option>').join("")+'</select><button id="restore">载入选中版本</button></div><div class="row" style="margin-top:10px"><button id="version">保存新版本</button><small id="save-state">'+(versions.at(-1)===draft?'已保存':'当前草稿尚未保存')+'</small></div><div class="note">商品事实：'+facts.join(" · ")+'</div>'+actions("进入审核");$("#version-picker").value=String(versions.length-1);$("#draft").oninput=e=>{draft=e.target.value;invalidate();$("#save-state").textContent=versions.at(-1)===draft?"已保存":"当前草稿尚未保存"};$("#version").onclick=()=>{if(versions.at(-1)!==draft)versions.push(draft);render()};$("#restore").onclick=()=>{draft=versions[+$("#version-picker").value]||make();invalidate();render()};wire(()=>{if(!draft.trim())return false;if(versions.at(-1)!==draft)versions.push(draft);return true})}
-if(step===3){let bad=issues();s.innerHTML='<h2>质量审核</h2><div class="paper" style="white-space:pre-wrap">'+esc(draft)+'</div><div class="note '+(bad.length?"warn":"")+'">'+(bad.length?'规则命中：'+esc(bad.join("、"))+'。请返回修改。':'示例词规则未命中；仍需人工核对事实、版权与合规。')+'</div><label class="row"><input style="width:auto" type="checkbox" id="approve" '+(approved?"checked":"")+' '+(bad.length?"disabled":"")+'> 我已核对内容与商品事实，批准交付</label><div class="actions"><button id="prev">返回修改</button><button class="primary" id="save" '+(!approved||bad.length?"disabled":"")+'>下载 Markdown</button><button id="next" '+(!approved||bad.length?"disabled":"")+'>沉淀方法 →</button></div>';$("#approve").onchange=e=>{approved=e.target.checked;if(!approved)unlocked=Math.min(unlocked,3);render()};$("#save").onclick=()=>{if(approved&&!issues().length)download("approved-copy.md",draft)};wire(()=>approved&&!issues().length)}
-if(step===4){s.innerHTML='<h2>把经验变成团队方法</h2><div class="field"><label for="method">可复用的方法</label><textarea id="method" placeholder="例如：从具体使用场景出发，再用已验证事实承接">'+esc(method)+'</textarea></div><div class="note">本轮保留 '+versions.length+' 个版本。个人方法提交给团队前，应有案例及适用范围。</div><div class="actions"><button id="prev">上一步</button><button class="primary" id="save">下载方法提案</button></div>';$("#method").oninput=e=>method=e.target.value;$("#save").onclick=()=>download("method-proposal.md","# 方法提案\n\n"+method+"\n\n## 示例文案\n"+draft);wire()}}
-const localDefault=(v,a,b,current)=>v===a||v===b?current:v;const stateKey="rizet-demo-commerce-copyflow-lang";try{const st=JSON.parse(sessionStorage.getItem(stateKey)||"null");sessionStorage.removeItem(stateKey);if(st){step=st.step;unlocked=st.unlocked;audience=localDefault(st.audience,"通勤上班族","Commuters",audience);format=["短视频口播","短视频贴片","商品介绍"][st.formatIndex]||format;angle=st.angle;draft=st.draft;versions=st.versions;approved=st.approved;method=st.method;}}catch{};for(const id of ["zh","en"]){$("#"+id).onclick=e=>{if($("#"+id).getAttribute("aria-current")==="true"){e.preventDefault();return}try{sessionStorage.setItem(stateKey,JSON.stringify(({step,unlocked,audience,formatIndex:["短视频口播","短视频贴片","商品介绍"].indexOf(format),angle,draft,versions,approved,method})))}catch{}}}
-render();
-</script></body></html>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    button, input, textarea, select { font-family: inherit; color: inherit; }
+    .tnum { font-variant-numeric: tabular-nums; }
+    :focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+    .desk-app {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      background-image: radial-gradient(rgba(59, 38, 26, 0.03) 1px, transparent 0);
+      background-size: 18px 18px;
+    }
+
+    /* Top Masthead */
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 11px 20px;
+      background: var(--paper-soft);
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .mast-left { display: flex; align-items: baseline; gap: 14px; min-width: 0; }
+    .mast-kicker { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--brass-dark); white-space: nowrap; }
+    .mast-title { margin: 0; font-family: var(--serif); font-size: 24px; font-weight: 400; color: var(--walnut-deep); letter-spacing: -0.01em; white-space: nowrap; }
+    .mast-right { display: flex; align-items: center; gap: 10px; }
+
+    .lang-seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 2px; overflow: hidden; }
+    .lang-seg a { padding: 4px 9px; font-family: var(--mono); font-size: 11px; text-decoration: none; color: var(--ink-2); }
+    .lang-seg a[aria-current="true"] { background: var(--walnut); color: var(--paper-soft); }
+
+    .repo-link { font-family: var(--mono); font-size: 11px; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line-strong); padding-bottom: 1px; }
+    .repo-link:hover { color: var(--walnut-deep); border-color: var(--walnut); }
+
+    /* 3-Column Editorial Desk */
+    .columns {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr) 316px;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .col { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+    .col + .col { border-left: 1px solid var(--line); }
+
+    .col-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 11px 16px 9px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(250, 246, 238, 0.55);
+    }
+    .col-title { font-size: 12px; font-weight: 600; color: var(--walnut-deep); }
+    .col-code { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; color: var(--ink-3); }
+
+    .col-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Left: Source SKU & Verified Facts */
+    .sku-switch { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line-strong); border-radius: 2px; overflow: hidden; }
+    .sku-btn { height: 30px; border: 0; background: transparent; font-size: 11px; color: var(--ink-2); cursor: pointer; }
+    .sku-btn + .sku-btn { border-left: 1px solid var(--line-strong); }
+    .sku-btn.is-active { background: var(--walnut); color: var(--paper-soft); }
+
+    .sku-meta {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      background: var(--paper-soft);
+    }
+    .sku-name { font-family: var(--serif); font-size: 18px; color: var(--walnut-deep); margin: 0 0 3px; }
+    .sku-pos { font-size: 12px; color: var(--ink-2); margin: 0; line-height: 1.45; }
+
+    .field-lbl { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: var(--ink-3); margin-bottom: 5px; }
+    .ctrl-select, .ctrl-input {
+      width: 100%; height: 32px; padding: 0 9px;
+      border: 1px solid var(--line-strong); border-radius: 2px;
+      background: var(--paper-soft); font-size: 12px;
+    }
+
+    .angle-list { display: flex; flex-direction: column; gap: 5px; }
+    .angle-btn {
+      display: flex; align-items: baseline; justify-content: space-between;
+      padding: 7px 10px; border: 1px solid var(--line); border-radius: 2px;
+      background: transparent; font-size: 12px; text-align: left; cursor: pointer;
+      transition: border-color 140ms var(--ease), background 140ms var(--ease);
+    }
+    .angle-btn:hover { border-color: var(--walnut); background: rgba(59, 38, 26, 0.03); }
+    .angle-btn.is-active { background: var(--walnut); border-color: var(--walnut); color: var(--paper-soft); }
+    .angle-btn small { font-size: 10px; opacity: 0.72; }
+
+    .fact-list { display: flex; flex-direction: column; gap: 6px; }
+    .fact-item {
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--brass);
+      background: var(--paper-soft);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 140ms var(--ease), background 140ms var(--ease);
+    }
+    .fact-item:hover, .fact-item.is-focus { border-color: var(--walnut); border-left-color: var(--terracotta); background: #fffdf8; }
+    .fact-item.is-cited { border-left-color: var(--olive); }
+    .fact-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; color: var(--brass-dark); margin-bottom: 2px; }
+    .fact-item.is-cited .fact-head span:last-child { color: var(--olive); }
+    .fact-val { font-size: 12px; color: var(--ink); font-weight: 500; }
+    .fact-src { font-size: 10px; color: var(--ink-3); margin-top: 2px; }
+
+    /* Center: Publication Sheet Editor / Proof / Diff */
+    .editor-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 18px;
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+    }
+    .view-tabs { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 2px; overflow: hidden; }
+    .view-tab { height: 28px; padding: 0 12px; border: 0; background: transparent; font-size: 12px; color: var(--ink-2); cursor: pointer; }
+    .view-tab + .view-tab { border-left: 1px solid var(--line-strong); }
+    .view-tab.is-active { background: var(--walnut); color: var(--paper-soft); }
+
+    .tool-actions { display: flex; align-items: center; gap: 7px; }
+    .btn {
+      height: 28px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: 2px;
+      background: var(--paper-soft); font-size: 12px; cursor: pointer;
+      transition: background 140ms var(--ease), border-color 140ms var(--ease);
+    }
+    .btn:hover:not(:disabled) { border-color: var(--walnut); background: #fff; }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn.is-solid { background: var(--walnut); border-color: var(--walnut); color: var(--paper-soft); }
+    .btn.is-brass { background: var(--brass); border-color: var(--brass-dark); color: var(--walnut-deep); font-weight: 600; }
+
+    .sheet-stage {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .manuscript {
+      width: min(680px, 100%);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #fcf9f2;
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 12px 32px -24px rgba(36, 22, 14, 0.35);
+      padding: 26px 30px;
+      min-height: 360px;
+    }
+
+    .ms-kicker {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--ink-3);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+
+    .ms-textarea {
+      flex: 1;
+      width: 100%;
+      min-height: 260px;
+      border: 0;
+      outline: 0;
+      resize: none;
+      background: transparent;
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.9;
+      color: var(--ink);
+    }
+
+    .proof-view, .diff-view {
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 1.95;
+      color: var(--ink);
+      white-space: pre-wrap;
+    }
+
+    .fact-mark {
+      background: var(--olive-soft);
+      border-bottom: 1.5px solid var(--olive);
+      padding: 1px 2px;
+      cursor: pointer;
+    }
+    .fact-badge {
+      display: inline-block;
+      margin-left: 3px;
+      padding: 0 4px;
+      font-family: var(--mono);
+      font-size: 10px;
+      line-height: 1.5;
+      vertical-align: super;
+      background: var(--walnut);
+      color: var(--paper-soft);
+      border-radius: 1px;
+    }
+    .risk-mark {
+      background: var(--terracotta-soft);
+      border-bottom: 2px solid var(--terracotta);
+      color: var(--terracotta);
+      padding: 1px 2px;
+    }
+
+    .diff-ins { background: var(--olive-soft); color: #2f3b22; text-decoration: none; padding: 1px 2px; }
+    .diff-del { background: var(--terracotta-soft); color: var(--terracotta); text-decoration: line-through; padding: 1px 2px; }
+
+    .diff-bar {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+      font-size: 12px; color: var(--ink-2);
+    }
+    .diff-bar select { height: 26px; padding: 0 8px; border: 1px solid var(--line-strong); background: var(--paper-soft); font-family: var(--mono); font-size: 11px; }
+
+    /* Right: Evidence Audit & Compliance Gate */
+    .audit-box {
+      padding: 12px;
+      border: 1px solid var(--line-strong);
+      background: var(--paper-soft);
+    }
+    .audit-box.is-warn { border-color: var(--terracotta); background: #fdf5f1; }
+    .audit-box.is-ok { border-color: var(--olive); }
+    .audit-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; margin-bottom: 6px; color: var(--ink-3); }
+    .audit-box.is-warn .audit-head { color: var(--terracotta); }
+    .audit-box.is-ok .audit-head { color: var(--olive); }
+    .audit-msg { font-size: 12px; line-height: 1.55; color: var(--ink); margin: 0; }
+
+    .coverage-bar { height: 3px; background: var(--line); margin-top: 8px; overflow: hidden; }
+    .coverage-fill { height: 100%; background: var(--olive); transition: width 200ms var(--ease); }
+
+    .detail-card {
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      background: var(--paper-soft);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .detail-card h4 { margin: 0 0 4px; font-size: 12px; color: var(--walnut-deep); }
+    .detail-card p { margin: 0; color: var(--ink-2); }
+    .detail-meta { margin-top: 6px; font-family: var(--mono); font-size: 10px; color: var(--ink-3); }
+
+    .ver-list { display: flex; flex-direction: column; gap: 5px; }
+    .ver-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 9px; border: 1px solid var(--line); background: var(--paper-soft);
+      font-family: var(--mono); font-size: 11px; cursor: pointer;
+    }
+    .ver-row.is-current { border-color: var(--walnut); background: #fffdf8; }
+
+    /* Bottom Footer: Human Approval & Export */
+    .footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 20px;
+      background: var(--walnut-deep);
+      color: var(--paper-soft);
+      border-top: 1px solid #160d08;
+    }
+    .approve-lbl { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; cursor: pointer; }
+    .approve-lbl input { accent-color: var(--brass); }
+    .foot-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-dark-ghost {
+      height: 28px; padding: 0 10px; border: 1px solid rgba(212, 176, 115, 0.35); border-radius: 2px;
+      background: transparent; color: var(--paper); font-size: 12px; cursor: pointer;
+    }
+    .btn-dark-ghost:hover:not(:disabled) { border-color: #e4c78d; }
+    .btn-dark-ghost:disabled { opacity: 0.38; cursor: not-allowed; }
+
+    @media (max-width: 980px) {
+      .desk-app { height: auto; min-height: 100vh; overflow: auto; }
+      .columns { grid-template-columns: 1fr; overflow: visible; }
+      .col + .col { border-left: 0; border-top: 1px solid var(--line); }
+      .masthead, .footer-bar { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <div class="desk-app">
+    <header class="masthead">
+      <div class="mast-left">
+        <span class="mast-kicker">COMMERCE / COPY DESK</span>
+        <h1 class="mast-title">CommerceCopyFlow</h1>
+      </div>
+      <div class="mast-right">
+        <div class="lang-seg" aria-label="Language">
+          <a href="./" aria-current="true" id="zh">中文</a>
+          <a href="en.html" id="en">EN</a>
+        </div>
+        <a href="https://github.com/rizetngan/commerce-copyflow" target="_blank" rel="noopener" class="repo-link" id="repo">GitHub ↗</a>
+      </div>
+    </header>
+
+    <main class="columns">
+      <!-- Column 1: Source Profile & Verified Facts -->
+      <aside class="col" aria-label="商品事实档案">
+        <div class="col-head">
+          <span class="col-title">商品档案</span>
+          <span class="col-code">01 / SOURCE</span>
+        </div>
+        <div class="col-body">
+          <div class="sku-switch" id="skuSwitch" role="tablist">
+            <button type="button" class="sku-btn is-active" data-sku="tumbler">通勤随行杯</button>
+            <button type="button" class="sku-btn" data-sku="organizer">三格桌面盒</button>
+          </div>
+
+          <div class="sku-meta" id="skuMeta"></div>
+
+          <div>
+            <label class="field-lbl" for="audInput">目标受众 / 场景</label>
+            <input id="audInput" class="ctrl-input" value="通勤上班族">
+          </div>
+
+          <div>
+            <span class="field-lbl">切入方向（点击生成初稿）</span>
+            <div class="angle-list" id="angleList"></div>
+          </div>
+
+          <div>
+            <span class="field-lbl">已核验商品事实（点击查看来源 / 核对）</span>
+            <div class="fact-list" id="factList"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Column 2: Editorial Manuscript Editor / Proof / Diff -->
+      <section class="col" aria-label="编辑稿纸工作区">
+        <div class="editor-toolbar">
+          <div class="view-tabs" id="viewTabs" role="tablist">
+            <button type="button" class="view-tab is-active" data-view="write">编辑稿纸</button>
+            <button type="button" class="view-tab" data-view="proof">事实溯源</button>
+            <button type="button" class="view-tab" data-view="diff">版本对比</button>
+          </div>
+          <div class="tool-actions">
+            <button type="button" id="btnInjectBad" class="btn" title="插入违禁词测试实时合规拦截">测试违禁词</button>
+            <button type="button" id="btnSaveVer" class="btn is-solid">保存快照</button>
+          </div>
+        </div>
+
+        <div class="sheet-stage">
+          <article class="manuscript">
+            <div class="ms-kicker tnum">
+              <span id="msHeaderLeft">DRAFT 01 · UNAPPROVED</span>
+              <span id="msCharCount">0 字</span>
+            </div>
+            <div id="editorSurface" style="flex:1;display:flex;flex-direction:column;"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Column 3: Evidence Audit, Compliance Rule Gate & Version History -->
+      <aside class="col" aria-label="事实依据与合规审核">
+        <div class="col-head">
+          <span class="col-title">核验与依据</span>
+          <span class="col-code">03 / EVIDENCE</span>
+        </div>
+        <div class="col-body">
+          <div id="ruleBox" class="audit-box is-ok"></div>
+          <div id="coverageBox" class="audit-box"></div>
+          <div id="factInspector" class="detail-card"></div>
+
+          <div>
+            <span class="field-lbl">已保存版本历史</span>
+            <div class="ver-list" id="verList"></div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer-bar">
+      <label class="approve-lbl">
+        <input type="checkbox" id="approveCheck">
+        <span id="approveText">我已核对正文中的商品事实与合规边界，批准交付</span>
+      </label>
+      <div class="foot-actions">
+        <button type="button" id="btnReset" class="btn-dark-ghost">重置工作台</button>
+        <button type="button" id="btnExportMd" class="btn is-brass" disabled>导出定稿 Markdown</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const SKUS = {
+      tumbler: {
+        name: '通勤随行杯 · DEMO-CUP-01',
+        pos: '面向早晚通勤与办公桌面场景的不锈钢随行水杯（合成样例数据）。',
+        defaultAudience: '通勤上班族',
+        facts: [
+          { id: 'F1', key: '容量规格', val: '500 mL 容量', match: '500 mL', source: '样例规格表 · 2026-11', limit: '仅标注公称容量，不夸大续航时长' },
+          { id: 'F2', key: '杯身材质', val: '不锈钢杯身', match: '不锈钢', source: '样例规格表 · 2026-11', limit: '未指定具体钢号前不写医用级/航天级' },
+          { id: 'F3', key: '杯盖结构', val: '旋拧杯盖', match: '旋拧杯盖', source: '样例结构说明 · 2026-11', limit: '严禁宣称“100% 零泄漏”' },
+        ],
+        angles: [
+          { title: '通勤携带场景', hint: '从早高峰随身需求切入', body: (aud) => `【${aud} · 通勤口播】\n每天赶早高峰，随手塞进包里的水杯最怕笨重。\n这款示例随行杯采用不锈钢杯身，500 mL 容量配旋拧杯盖，刚好装下一整个上午的温水或美式。\n如果你也在找一只顺手的日常杯，可以看看它是否贴合你的通勤节奏。` },
+          { title: '具体痛点切入', hint: '从到公司才想起没带杯子切入', body: (aud) => `【${aud} · 痛点引入】\n是不是经常到了工位，才发现又忘了带水杯？\n这款通勤随行杯做成 500 mL 容量、不锈钢杯身与旋拧杯盖，放桌面不占地，装包里也轻便。\n把喝水这件小事，留给一只用着顺手的杯子。` },
+          { title: '细节克制拆解', hint: '先讲清结构和边界', body: (aud) => `【${aud} · 细节说明】\n挑一只每天都要用的随行杯，先看三个基础细节：\n不锈钢杯身好打理，500 mL 容量适配常见咖啡机与饮水机，旋拧杯盖开合利落。\n没有花哨噱头，适合日常通勤和固定工位使用。` },
+        ],
+      },
+      organizer: {
+        name: '桌面三格收纳盒 · DEMO-ORG-01',
+        pos: '三格开放式桌面文具收纳盒，适合小桌面随手归类（合成样例数据）。',
+        defaultAudience: '居家办公与学生',
+        facts: [
+          { id: 'F1', key: '分区结构', val: '三个开放式隔间', match: '三个开放式隔间', source: 'product-profile.md · 2026-11', limit: '不虚构具体可容纳支数或承重' },
+          { id: 'F2', key: '底部防滑', val: '底部防滑垫', match: '防滑垫', source: 'product-profile.md · 2026-11', limit: '无实验室摩擦系数测试背书' },
+          { id: 'F3', key: '拿取方式', val: '顶部开放直取', match: '开放', source: 'product-profile.md · 2026-11', limit: '不宣称“提升工作效率”或拉踩竞品' },
+        ],
+        angles: [
+          { title: '小桌面归位', hint: '签字笔、便签与线材散落', body: (aud) => `【${aud} · 桌面整理】\n书桌不大，签字笔、夹子和耳机线堆在一起总要翻半天。\n这只收纳盒采用三个开放式隔间，高频小物件分类放开，伸手就能直取；底部带防滑垫，放在木桌或桌垫上更稳当。\n适合想把高频文具收进一处的人。` },
+          { title: '极简参数陈述', hint: '不夸大材质与效率收益', body: (aud) => `【${aud} · 事实简述】\n一只简单克制的桌面收纳盒：三个开放式隔间方便把笔与小配件分开摆放，底部配备防滑垫。\n顶部开放结构一眼可见，省去翻找抽屉的步骤。` },
+        ],
+      },
+    };
+
+    const BANNED_TERMS = ['最强', '第一', '100%', '永久', '治愈', '零泄漏', '24小时保温', '提升效率', '医用级'];
+
+    const state = {
+      skuKey: 'tumbler',
+      audience: '通勤上班族',
+      angleIdx: 0,
+      view: 'write',
+      draft: '',
+      versions: [],
+      diffBaseIdx: 0,
+      focusedFactId: 'F1',
+      approved: false,
+    };
+
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function getSku() { return SKUS[state.skuKey]; }
+    function findBanned(text) {
+      const low = text.toLowerCase();
+      return BANNED_TERMS.filter(term => low.includes(term.toLowerCase()));
+    }
+    function citedFacts(text) {
+      return getSku().facts.filter(f => text.includes(f.match));
+    }
+
+    function computeDiffTokens(oldStr, newStr) {
+      const a = Array.from(oldStr);
+      const b = Array.from(newStr);
+      const m = a.length, n = b.length;
+      if (m * n > 280000) return [{ t: 'del', v: oldStr }, { t: 'ins', v: newStr }];
+      const dp = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
+      for (let i = m - 1; i >= 0; i--) {
+        for (let j = n - 1; j >= 0; j--) {
+          dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+        }
+      }
+      const out = [];
+      let i = 0, j = 0;
+      const push = (t, ch) => {
+        if (out.length && out[out.length - 1].t === t) out[out.length - 1].v += ch;
+        else out.push({ t, v: ch });
+      };
+      while (i < m && j < n) {
+        if (a[i] === b[j]) { push('eq', a[i]); i++; j++; }
+        else if (dp[i + 1][j] >= dp[i][j + 1]) { push('del', a[i]); i++; }
+        else { push('ins', b[j]); j++; }
+      }
+      while (i < m) { push('del', a[i++]); }
+      while (j < n) { push('ins', b[j++]); }
+      return out;
+    }
+
+    function initSku(key) {
+      state.skuKey = key;
+      const sku = getSku();
+      state.audience = sku.defaultAudience;
+      state.angleIdx = 0;
+      state.draft = sku.angles[0].body(state.audience);
+      state.versions = [{ label: 'v1 · 初始生成', text: state.draft }];
+      state.diffBaseIdx = 0;
+      state.focusedFactId = sku.facts[0].id;
+      state.approved = false;
+      document.getElementById('audInput').value = state.audience;
+      renderAll();
+    }
+
+    function renderSourceCol() {
+      const sku = getSku();
+      document.querySelectorAll('#skuSwitch .sku-btn').forEach(b => b.classList.toggle('is-active', b.dataset.sku === state.skuKey));
+      document.getElementById('skuMeta').innerHTML = `<h3 class="sku-name">${esc(sku.name)}</h3><p class="sku-pos">${esc(sku.pos)}</p>`;
+
+      const angleEl = document.getElementById('angleList');
+      angleEl.innerHTML = sku.angles.map((a, i) => `
+        <button type="button" class="angle-btn${i === state.angleIdx ? ' is-active' : ''}" data-angle="${i}">
+          <span>${esc(a.title)}</span><small>${esc(a.hint)}</small>
+        </button>
+      `).join('');
+
+      const cited = new Set(citedFacts(state.draft).map(f => f.id));
+      document.getElementById('factList').innerHTML = sku.facts.map(f => `
+        <button type="button" class="fact-item${cited.has(f.id) ? ' is-cited' : ''}${state.focusedFactId === f.id ? ' is-focus' : ''}" data-fact="${f.id}">
+          <div class="fact-head"><span>[${f.id}] ${esc(f.key)}</span><span>${cited.has(f.id) ? '已引用' : '未提及'}</span></div>
+          <div class="fact-val">${esc(f.val)}</div>
+          <div class="fact-src">${esc(f.source)}</div>
+        </button>
+      `).join('');
+    }
+
+    function renderProofHtml() {
+      let html = esc(state.draft);
+      for (const f of getSku().facts) {
+        const safe = esc(f.match);
+        if (safe && html.includes(safe)) {
+          html = html.split(safe).join(`<span class="fact-mark" data-fact="${f.id}">${safe}<span class="fact-badge">${f.id}</span></span>`);
+        }
+      }
+      for (const bad of findBanned(state.draft)) {
+        const safe = esc(bad);
+        html = html.split(safe).join(`<span class="risk-mark">${safe}</span>`);
+      }
+      return html;
+    }
+
+    function renderEditor() {
+      document.querySelectorAll('#viewTabs .view-tab').forEach(b => b.classList.toggle('is-active', b.dataset.view === state.view));
+      document.getElementById('msHeaderLeft').textContent = `DRAFT 0${state.versions.length} · ${state.approved ? 'APPROVED' : 'WORKING COPY'}`;
+      document.getElementById('msCharCount').textContent = `${state.draft.length} 字`;
+
+      const surface = document.getElementById('editorSurface');
+      if (state.view === 'write') {
+        surface.innerHTML = `<textarea id="draftArea" class="ms-textarea" aria-label="可编辑文案正文">${esc(state.draft)}</textarea>`;
+        const ta = document.getElementById('draftArea');
+        ta.addEventListener('input', e => {
+          state.draft = e.target.value;
+          state.approved = false;
+          document.getElementById('msCharCount').textContent = `${state.draft.length} 字`;
+          renderSourceCol();
+          renderEvidenceCol();
+          renderFooter();
+        });
+      } else if (state.view === 'proof') {
+        surface.innerHTML = `<div class="proof-view" id="proofBody">${renderProofHtml()}</div>`;
+        surface.querySelectorAll('.fact-mark').forEach(el => {
+          el.addEventListener('click', () => {
+            state.focusedFactId = el.dataset.fact;
+            renderSourceCol();
+            renderEvidenceCol();
+          });
+        });
+      } else {
+        const baseVer = state.versions[state.diffBaseIdx] || state.versions[0];
+        const tokens = computeDiffTokens(baseVer.text, state.draft);
+        const diffHtml = tokens.map(tk => {
+          if (tk.t === 'ins') return `<ins class="diff-ins">${esc(tk.v)}</ins>`;
+          if (tk.t === 'del') return `<del class="diff-del">${esc(tk.v)}</del>`;
+          return esc(tk.v);
+        }).join('');
+        surface.innerHTML = `
+          <div class="diff-bar">
+            <span>对照基线：</span>
+            <select id="diffPicker">${state.versions.map((v, i) => `<option value="${i}" ${i === state.diffBaseIdx ? 'selected' : ''}>${esc(v.label)}</option>`).join('')}</select>
+            <span>→ 当前稿件</span>
+          </div>
+          <div class="diff-view">${diffHtml}</div>
+        `;
+        document.getElementById('diffPicker').addEventListener('change', e => {
+          state.diffBaseIdx = Number(e.target.value);
+          renderEditor();
+        });
+      }
+    }
+
+    function renderEvidenceCol() {
+      const sku = getSku();
+      const banned = findBanned(state.draft);
+      const ruleBox = document.getElementById('ruleBox');
+      if (banned.length) {
+        ruleBox.className = 'audit-box is-warn';
+        ruleBox.innerHTML = `<div class="audit-head"><span>COMPLIANCE GATE</span><span>拦截 · ${banned.length} 处</span></div><p class="audit-msg">命中高风险禁用表述：<strong>${esc(banned.join('、'))}</strong>。请删改夸大承诺后再签批导出。</p>`;
+      } else {
+        ruleBox.className = 'audit-box is-ok';
+        ruleBox.innerHTML = `<div class="audit-head"><span>COMPLIANCE GATE</span><span>规则通过</span></div><p class="audit-msg">未命中夸大或绝对化禁用词；最终交付仍需人工复核事实边界。</p>`;
+      }
+
+      const cited = citedFacts(state.draft);
+      const pct = Math.round((cited.length / sku.facts.length) * 100);
+      document.getElementById('coverageBox').innerHTML = `
+        <div class="audit-head"><span>FACT COVERAGE</span><span class="tnum">${cited.length} / ${sku.facts.length} (${pct}%)</span></div>
+        <p class="audit-msg">${cited.length ? '正文已引用：' + cited.map(f => `[${f.id}] ${f.key}`).join(' · ') : '当前正文尚未引用任何已核验商品事实。'}</p>
+        <div class="coverage-bar"><div class="coverage-fill" style="width:${pct}%"></div></div>
+      `;
+
+      const f = sku.facts.find(x => x.id === state.focusedFactId) || sku.facts[0];
+      document.getElementById('factInspector').innerHTML = `
+        <h4>[${f.id}] ${esc(f.key)} — ${esc(f.val)}</h4>
+        <p><strong>边界约束：</strong>${esc(f.limit)}</p>
+        <div class="detail-meta">来源：${esc(f.source)}</div>
+      `;
+
+      document.getElementById('verList').innerHTML = state.versions.map((v, i) => `
+        <button type="button" class="ver-row${v.text === state.draft ? ' is-current' : ''}" data-ver="${i}">
+          <span>${esc(v.label)}</span><span>${v.text.length} 字</span>
+        </button>
+      `).join('');
+    }
+
+    function renderFooter() {
+      const banned = findBanned(state.draft);
+      const chk = document.getElementById('approveCheck');
+      const exp = document.getElementById('btnExportMd');
+      chk.disabled = banned.length > 0 || !state.draft.trim();
+      if (chk.disabled) state.approved = false;
+      chk.checked = state.approved;
+      exp.disabled = !state.approved || banned.length > 0;
+    }
+
+    function renderAll() {
+      renderSourceCol();
+      renderEditor();
+      renderEvidenceCol();
+      renderFooter();
+    }
+
+    document.getElementById('skuSwitch').addEventListener('click', e => {
+      const btn = e.target.closest('[data-sku]');
+      if (btn) initSku(btn.dataset.sku);
+    });
+    document.getElementById('audInput').addEventListener('input', e => {
+      state.audience = e.target.value;
+    });
+    document.getElementById('angleList').addEventListener('click', e => {
+      const btn = e.target.closest('[data-angle]');
+      if (!btn) return;
+      state.angleIdx = Number(btn.dataset.angle);
+      state.draft = getSku().angles[state.angleIdx].body(state.audience || getSku().defaultAudience);
+      state.versions.push({ label: `v${state.versions.length + 1} · ${getSku().angles[state.angleIdx].title}`, text: state.draft });
+      state.approved = false;
+      renderAll();
+    });
+    document.getElementById('factList').addEventListener('click', e => {
+      const btn = e.target.closest('[data-fact]');
+      if (!btn) return;
+      state.focusedFactId = btn.dataset.fact;
+      renderSourceCol();
+      renderEvidenceCol();
+    });
+    document.getElementById('viewTabs').addEventListener('click', e => {
+      const btn = e.target.closest('[data-view]');
+      if (!btn) return;
+      state.view = btn.dataset.view;
+      renderEditor();
+    });
+    document.getElementById('btnInjectBad').addEventListener('click', () => {
+      if (!state.draft.includes('零泄漏')) {
+        state.draft += '\n承诺 100% 零泄漏与 24小时保温，全网最强体验。';
+        state.approved = false;
+        state.view = 'proof';
+        renderAll();
+      }
+    });
+    document.getElementById('btnSaveVer').addEventListener('click', () => {
+      if (state.versions[state.versions.length - 1]?.text !== state.draft) {
+        state.versions.push({ label: `v${state.versions.length + 1} · 人工修订`, text: state.draft });
+        renderEvidenceCol();
+        renderEditor();
+      }
+    });
+    document.getElementById('verList').addEventListener('click', e => {
+      const btn = e.target.closest('[data-ver]');
+      if (!btn) return;
+      const v = state.versions[Number(btn.dataset.ver)];
+      if (v) {
+        state.draft = v.text;
+        state.approved = false;
+        renderAll();
+      }
+    });
+    document.getElementById('approveCheck').addEventListener('change', e => {
+      state.approved = e.target.checked;
+      renderEditor();
+      renderFooter();
+    });
+    document.getElementById('btnReset').addEventListener('click', () => initSku(state.skuKey));
+    document.getElementById('btnExportMd').addEventListener('click', () => {
+      const sku = getSku();
+      const cited = citedFacts(state.draft).map(f => `- [${f.id}] ${f.key}：${f.val}（${f.source}）`).join('\n');
+      const md = `# ${sku.name}\n\n## 定稿正文\n\n${state.draft}\n\n## 核验事实依据\n${cited}\n`;
+      const a = document.createElement('a');
+      a.download = `copyflow-${state.skuKey}-v${state.versions.length}.md`;
+      a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown;charset=utf-8' }));
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 500);
+    });
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && window.parent !== window) {
+        window.parent.postMessage({ type: 'rizet-demo-close' }, '*');
+      }
+    });
+
+    initSku('tumbler');
+  </script>
+</body>
+</html>
