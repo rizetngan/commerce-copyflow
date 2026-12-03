@@ -11,9 +11,9 @@ CommerceCopyFlow turns scattered prompts and one-off AI conversations into a reu
 
 ## Interactive demo
 
-Choose a sample product and writing angle, draft in the Copy Desk, and open Proof to inspect inline facts and rule annotations. Diff compares saved snapshots. Sign off to export Markdown. On phones the product brief and review move into drawers. No live model call.
+The Chinese batch workspace walks through a sample brief, creative directions, template drafts, editing, a local rule check, human approval, Markdown delivery, and optional reuse of a saved writing structure. The earlier manuscript desk remains available in English. Neither demo calls a live model.
 
-[**Live Demo**](https://rizetngan.github.io/commerce-copyflow/) · [Demo source](demo/index.html) · [Pages deployment status](https://github.com/rizetngan/commerce-copyflow/actions/workflows/demo-pages.yml)
+[**Live Demo**](https://rizetngan.github.io/commerce-copyflow/) · [Demo source](demo/index.html) · [English Copy Desk](demo/en.html) · [Pages deployment status](https://github.com/rizetngan/commerce-copyflow/actions/workflows/demo-pages.yml)
 
 To try locally, download the repository and open `demo/index.html` in a modern browser. The demo is published through GitHub Pages using GitHub Actions.
 

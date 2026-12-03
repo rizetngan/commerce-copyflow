@@ -11,9 +11,9 @@ CommerceCopyFlow 将商品知识、创作方向、文案方法论、质量审核
 
 ## 交互演示
 
-在文案工作台选择商品和方向，直接撰写或切到「核对」查看行内事实与规则批注。「对比」可查看快照差异，签批后可导出 Markdown。手机上从抽屉查看档案和审阅，不调用实时模型。
+在工作台选择样例商品、交付形式、创意方向及稿数，批量出稿后逐篇比较、校样、签批和导出 Markdown。可将写作结构存成方法，明确选择后在下一批复用。演示使用本地模板和示例规则，不调用实时模型，不替代人工事实与合规审核。
 
-[**在线体验**](https://rizetngan.github.io/commerce-copyflow/) · [查看 Demo 源码](demo/index.html) · [Pages 部署状态](https://github.com/rizetngan/commerce-copyflow/actions/workflows/demo-pages.yml)
+[**在线体验**](https://rizetngan.github.io/commerce-copyflow/) · [查看 Demo 源码](demo/index.html) · [稿纸编辑器旧版](demo/editor.html) · [Pages 部署状态](https://github.com/rizetngan/commerce-copyflow/actions/workflows/demo-pages.yml)
 
 本地体验：下载仓库后直接用现代浏览器打开 `demo/index.html`。在线版本由 GitHub Actions 自动部署至 GitHub Pages。
 

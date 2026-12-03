@@ -1,3 +1,7 @@
+## Unreleased · Revision-to-method demo
+
+- Propose an editable method from before/after evidence in a signed draft. Require human confirmation before saving; reapply the stored structure only when selected for a compatible batch.
+
 ## 1.1.0
 
 - Add user-approved stable workflow release checks and protected fast-forward updates.

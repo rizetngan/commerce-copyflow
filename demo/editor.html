@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./copy-desk.css">
+  <title>CommerceCopyFlow · Copy Desk</title>
+</head>
+<body>
+  <div class="desk-app">
+    <header class="masthead">
+      <a class="brand" href="index.html" aria-label="返回工作台">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="7" fill="currentColor"/><path d="M10 13h16M10 18h11M10 23h8m4 1 3 3 5-6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span><strong>CommerceCopyFlow</strong><small>COPY DESK / 01</small></span>
+      </a>
+      <p class="mast-caption">从商品事实到可交付文案</p>
+      <nav class="mast-right" aria-label="Language &amp; GitHub">
+        <div class="lang-seg"><a href="index.html" hreflang="zh-CN" aria-current="true">中文</a><a href="en.html" hreflang="en" >EN</a></div>
+        <a href="https://github.com/rizetngan/commerce-copyflow" target="_blank" rel="noopener" class="repo-link">GitHub <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></a>
+      </nav>
+    </header>
+
+    <main class="columns">
+      <form class="context-bar" id="draftContext">
+        <label><span>商品</span><select id="skuPicker"><option value="tumbler">通勤随行杯</option><option value="organizer">桌面收纳盒</option></select></label>
+        <label class="audience-field"><span>受众 / 场景</span><input id="audInput" autocomplete="off"></label>
+        <label><span>写作方向</span><select id="anglePicker" aria-describedby="angleHint"></select><span class="sr-only" id="angleHint"></span></label>
+        <button type="submit" class="button button--primary">生成草稿 <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+      </form>
+
+      <div class="utility" aria-label="文案稿纸">
+        <div class="view-tabs" id="viewTabs" aria-label="文案稿纸">
+          <button type="button" data-view="write" aria-pressed="true">撰写</button>
+          <button type="button" data-view="proof" aria-pressed="false">核对</button>
+          <button type="button" data-view="diff" aria-pressed="false">对比</button>
+        </div>
+        <div class="tools">
+          <button type="button" id="openBrief" class="button narrow-only" aria-haspopup="dialog">商品档案</button>
+          <button type="button" id="openReview" class="button narrow-only" aria-haspopup="dialog">审阅<span id="reviewCount" class="review-count" hidden></span></button>
+          <button type="button" id="btnSaveVer" class="button">保存快照</button>
+        </div>
+      </div>
+
+      <section class="editor" aria-labelledby="docTitle">
+        <div class="manuscript">
+          <div class="document-head">
+            <div class="document-meta"><span id="msHeaderLeft"></span><span id="msCharCount"></span></div>
+            <h1 id="docTitle">文案稿纸</h1>
+          </div>
+          <div class="editor-surface" id="editorSurface"></div>
+          <div class="annotations" id="annotations"></div>
+        </div>
+      </section>
+
+      <aside id="briefRail" class="rail brief-rail" aria-labelledby="briefTitle">
+        <section id="briefContent" class="rail-content">
+          <div class="rail-head"><span>01 / BRIEF</span><h2 id="briefTitle">商品档案</h2></div>
+          <div id="skuMeta" class="product-meta"></div>
+          <h3 class="rail-label">已核验的事实</h3>
+          <div class="fact-list" id="factList"></div>
+        </section>
+      </aside>
+
+      <aside id="reviewRail" class="rail review-rail" aria-labelledby="reviewTitle">
+        <section id="reviewContent" class="rail-content">
+          <div class="rail-head"><span>02 / REVIEW</span><h2 id="reviewTitle">审阅</h2></div>
+          <div id="ruleBox" class="audit-box"></div>
+          <div id="factInspector" class="detail-card" tabindex="-1" aria-live="polite"></div>
+          <div id="coverageBox" class="audit-box"></div>
+          <div class="versions">
+            <h3 class="rail-label">版本记录</h3>
+            <div class="ver-list" id="verList"></div>
+          </div>
+          <button type="button" id="btnInjectBad" class="button minor-button">测试规则</button>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer-bar">
+      <div class="signoff"><span class="signoff-label">交付签批</span><output id="approvalState"></output></div>
+      <label class="approve-lbl"><input type="checkbox" id="approveCheck"><span>我已核对事实和表述边界</span></label>
+      <div class="foot-actions">
+        <button type="button" id="btnReset" class="button minor-button">重置</button>
+        <button type="button" id="btnExportMd" class="button button--primary" disabled>导出 Markdown <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v7m-3-3 3 3 3-3M2 10h8" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+      </div>
+    </footer>
+    <p class="sr-only" id="announcement" role="status"></p>
+  </div>
+
+  <dialog id="panel" aria-labelledby="panelTitle">
+    <div class="panel-top"><p id="panelTitle"></p><button type="button" class="button" id="closePanel">关闭</button></div>
+    <div id="panelBody"></div>
+  </dialog>
+
+  <script>
+    const T = {
+      "lang": "zh-CN",
+      "product": "商品",
+      "angle": "写作方向",
+      "audience": "受众 / 场景",
+      "generate": "生成草稿",
+      "brief": "商品档案",
+      "review": "审阅",
+      "facts": "已核验的事实",
+      "history": "版本记录",
+      "close": "关闭",
+      "write": "撰写",
+      "proof": "核对",
+      "diff": "对比",
+      "test": "测试规则",
+      "save": "保存快照",
+      "reset": "重置",
+      "approve": "我已核对事实和表述边界",
+      "export": "导出 Markdown",
+      "manuscript": "文案稿纸",
+      "doc": "工作文稿",
+      "approval": "交付签批",
+      "verified": "已签批",
+      "open": "待签批",
+      "blocked": "待修正",
+      "empty": "需填写正文",
+      "rules": "规则检查",
+      "clear": "未命中禁用表述",
+      "ruleSummary": "风险项：{count} 类",
+      "checkNote": "签批前请核对每项商品事实，确认正文没有超出来源支持的范围。",
+      "coverage": "引用的商品事实",
+      "cited": "已引用",
+      "uncited": "未引用",
+      "source": "来源",
+      "boundary": "表述边界",
+      "line": "第 {line} 行",
+      "risk": "风险表述",
+      "riskExplanation": "该表述命中了示例规则。可删去这项承诺，或用商品来源能支持的表述改写。",
+      "ruleAbsolute": "排名或绝对承诺需要独立依据。删去比较级或保证，保留已核验的产品细节。",
+      "rulePerformance": "具体性能或效果需要对应的测试或来源。没有依据时，可只写结构、规格或可观察到的用途。",
+      "ruleHealth": "医疗用途或等级需要对应的资质与证明。没有依据时，改写为已核验的普通材质或用途。",
+      "edit": "定位并改写",
+      "available": "文中批注",
+      "charCount": "{count} 字",
+      "current": "当前稿件",
+      "base": "对照版本",
+      "initial": "初始生成",
+      "edited": "人工修订",
+      "saved": "已保存快照",
+      "unchanged": "没有新修改",
+      "same": "与所选版本一致",
+      "selectNote": "选择一条事实或规则批注，在此查看依据与表述边界。",
+      "draftAria": "可编辑文案正文",
+      "data": [
+        "通勤随行杯",
+        "桌面收纳盒"
+      ],
+      "delivered": "定稿正文",
+      "exportFacts": "核验事实依据",
+      "intro": "从商品事实到可交付文案",
+      "versions": "快照"
+    };
+    const SKUS = {
+      tumbler: {
+        name: '通勤随行杯 · DEMO-CUP-01',
+        pos: '面向早晚通勤与办公桌面场景的不锈钢随行水杯（合成样例数据）。',
+        defaultAudience: '通勤上班族',
+        facts: [
+          { id: 'F1', key: '容量规格', val: '500 mL 容量', match: '500 mL', source: '样例规格表 · 2026-11', limit: '仅标注公称容量，不夸大续航时长' },
+          { id: 'F2', key: '杯身材质', val: '不锈钢杯身', match: '不锈钢', source: '样例规格表 · 2026-11', limit: '未指定具体钢号前不写医用级/航天级' },
+          { id: 'F3', key: '杯盖结构', val: '旋拧杯盖', match: '旋拧杯盖', source: '样例结构说明 · 2026-11', limit: '严禁宣称“100% 零泄漏”' },
+        ],
+        angles: [
+          { title: '通勤携带场景', hint: '从早高峰随身需求切入', body: (aud) => `【${aud} · 通勤口播】\n每天赶早高峰，随手塞进包里的水杯最怕笨重。\n这款示例随行杯采用不锈钢杯身，500 mL 容量配旋拧杯盖，刚好装下一整个上午的温水或美式。\n如果你也在找一只顺手的日常杯，可以看看它是否贴合你的通勤节奏。` },
+          { title: '具体痛点切入', hint: '从到公司才想起没带杯子切入', body: (aud) => `【${aud} · 痛点引入】\n是不是经常到了工位，才发现又忘了带水杯？\n这款通勤随行杯做成 500 mL 容量、不锈钢杯身与旋拧杯盖，放桌面不占地，装包里也轻便。\n把喝水这件小事，留给一只用着顺手的杯子。` },
+          { title: '细节克制拆解', hint: '先讲清结构和边界', body: (aud) => `【${aud} · 细节说明】\n挑一只每天都要用的随行杯，先看三个基础细节：\n不锈钢杯身好打理，500 mL 容量适配常见咖啡机与饮水机，旋拧杯盖开合利落。\n没有花哨噱头，适合日常通勤和固定工位使用。` },
+        ],
+      },
+      organizer: {
+        name: '桌面三格收纳盒 · DEMO-ORG-01',
+        pos: '三格开放式桌面文具收纳盒，适合小桌面随手归类（合成样例数据）。',
+        defaultAudience: '居家办公与学生',
+        facts: [
+          { id: 'F1', key: '分区结构', val: '三个开放式隔间', match: '三个开放式隔间', source: 'product-profile.md · 2026-11', limit: '不虚构具体可容纳支数或承重' },
+          { id: 'F2', key: '底部防滑', val: '底部防滑垫', match: '防滑垫', source: 'product-profile.md · 2026-11', limit: '无实验室摩擦系数测试背书' },
+          { id: 'F3', key: '拿取方式', val: '顶部开放直取', match: '开放', source: 'product-profile.md · 2026-11', limit: '不宣称“提升工作效率”或拉踩竞品' },
+        ],
+        angles: [
+          { title: '小桌面归位', hint: '签字笔、便签与线材散落', body: (aud) => `【${aud} · 桌面整理】\n书桌不大，签字笔、夹子和耳机线堆在一起总要翻半天。\n这只收纳盒采用三个开放式隔间，高频小物件分类放开，伸手就能直取；底部带防滑垫，放在木桌或桌垫上更稳当。\n适合想把高频文具收进一处的人。` },
+          { title: '极简参数陈述', hint: '不夸大材质与效率收益', body: (aud) => `【${aud} · 事实简述】\n一只简单克制的桌面收纳盒：三个开放式隔间方便把笔与小配件分开摆放，底部配备防滑垫。\n顶部开放结构一眼可见，省去翻找抽屉的步骤。` },
+        ],
+      },
+    };
+
+    const BANNED = ['最强', '第一', '100%', '永久', '治愈', '零泄漏', '24小时保温', '提升效率', '医用级'];
+  </script>
+  <script src="./copy-desk.js"></script>
+</body>
+</html>
